@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hourglass inside a ring: time, slowed down. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4"
+        android:pathData="M54,28a26,26 0,1 1,0 52a26,26 0,1 1,0 -52z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,38h24v4h-2c0,6 -4,9 -7,12c3,3 7,6 7,12h2v4h-24v-4h2c0,-6 4,-9 7,-12c-3,-3 -7,-6 -7,-12h-2z" />
+    <path
+        android:fillColor="#2A1F7A"
+        android:pathData="M48,42h12c0,4 -3,6 -6,9c-3,-3 -6,-5 -6,-9zM48,66c0,-3 3,-5 6,-7c3,2 6,4 6,7z" />
+</vector>
