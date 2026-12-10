@@ -21,11 +21,19 @@ android {
         applicationId = "app.blockerator"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
     }
 
     signingConfigs {
+        // Fixed key for APKs you install from a file while testing, so each new build installs
+        // as an update. Never use it for Google Play — the release build uses keystore.properties.
+        create("sideloadTest") {
+            storeFile = file("sideload-test.keystore")
+            storePassword = "blockerator-test"
+            keyAlias = "sideload"
+            keyPassword = "blockerator-test"
+        }
         if (!keystoreProps.isEmpty) {
             create("release") {
                 storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
@@ -45,6 +53,12 @@ android {
                 "proguard-rules.pro"
             )
             signingConfigs.findByName("release")?.let { signingConfig = it }
+        }
+        // ./gradlew assembleSideload → optimized APK for installing from a file.
+        create("sideload") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("sideloadTest")
+            matchingFallbacks += "release"
         }
     }
 
@@ -78,7 +92,6 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     debugImplementation("androidx.compose.ui:ui-tooling")
     implementation("androidx.activity:activity-compose:1.12.4")
-    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.10.0")
     implementation("androidx.core:core-ktx:1.17.0")
 
     testImplementation("junit:junit:4.13.2")

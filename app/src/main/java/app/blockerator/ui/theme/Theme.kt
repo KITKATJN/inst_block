@@ -2,12 +2,14 @@ package app.blockerator.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -121,10 +123,9 @@ private val AppShapes = Shapes(
 
 @Composable
 fun BlockeratorTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = if (dark) DarkColors else LightColors,
-        typography = AppTypography,
-        shapes = AppShapes,
-        content = content,
-    )
+    val colors = if (dark) DarkColors else LightColors
+    MaterialTheme(colorScheme = colors, typography = AppTypography, shapes = AppShapes) {
+        // Screens draw on plain backgrounds, so set the default text color explicitly.
+        CompositionLocalProvider(LocalContentColor provides colors.onBackground, content = content)
+    }
 }

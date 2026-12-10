@@ -2,10 +2,9 @@ package app.blockerator.ui
 
 import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.asAndroidBitmap
-import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onRoot
+import android.graphics.Canvas
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import app.blockerator.ui.screens.ChallengeScreen
 import app.blockerator.ui.screens.ChallengeUi
 import app.blockerator.ui.screens.GuideScreen
@@ -38,13 +37,15 @@ import java.io.File
 class ScreenshotTest {
 
     @get:Rule
-    val rule = createComposeRule()
+    val rule = createAndroidComposeRule<ComponentActivity>()
 
     private fun snap(name: String, dark: Boolean = false, content: @Composable () -> Unit) {
         rule.mainClock.autoAdvance = false
         rule.setContent { BlockeratorTheme(dark = dark) { content() } }
         rule.mainClock.advanceTimeBy(2_500)
-        val bitmap = rule.onRoot().captureToImage().asAndroidBitmap()
+        val view = rule.activity.window.decorView
+        val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+        view.draw(Canvas(bitmap))
         val dir = File("build/screenshots").apply { mkdirs() }
         File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }

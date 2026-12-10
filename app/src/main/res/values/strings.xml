@@ -14,7 +14,6 @@
     <!-- Common -->
     <string name="next">Continue</string>
     <string name="back">Back</string>
-    <string name="done">Done</string>
     <string name="settings">Settings</string>
     <string name="minutes_short">%1$d min</string>
     <string name="seconds_short">%1$d s</string>
@@ -40,7 +39,6 @@
     <string name="limits_goal">Daily goal (for your streak)</string>
     <string name="ladder_title">How it escalates</string>
     <string name="ladder_free">Scroll freely</string>
-    <string name="ladder_row_at">at %1$d min</string>
     <string name="ladder_times">%1$s  (×%2$d in a row)</string>
 
     <!-- Setup: permissions -->
@@ -85,7 +83,8 @@
     <string name="today_ok">Within your goal</string>
     <string name="today_close">Almost at your goal</string>
     <string name="today_over">Over your goal</string>
-    <string name="today_next">Next challenge at %1$d min</string>
+    <string name="today_next_label">Next challenge</string>
+    <string name="today_next_at">at %1$d min</string>
     <string name="today_level">Level %1$d · %2$s</string>
     <plurals name="streak_days">
         <item quantity="one">%1$d day streak</item>
@@ -94,7 +93,6 @@
     <string name="streak_sub">Days in a row under %1$d min</string>
     <string name="streak_never_miss_twice">Missed yesterday? Fine. Just never miss twice.</string>
     <string name="week_title">Last 7 days</string>
-    <string name="hide_title">Hiding spot</string>
     <string name="hide_empty">Get a random new place to hide Instagram on your phone.</string>
     <string name="hide_stale">A week in the same spot — your thumb knows the way now. Move it again.</string>
     <string name="hide_shuffle">New spot</string>
@@ -148,7 +146,6 @@
     <string name="challenge_level">Level %1$d</string>
     <string name="challenge_correct_more">Correct! One more…</string>
     <string name="challenge_wrong">Not quite — new problem.</string>
-    <string name="challenge_wait">Wait %1$d s</string>
     <string name="challenge_leave">I\'m done for now</string>
     <string name="challenge_cancel">Cancel</string>
 

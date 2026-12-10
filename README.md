@@ -70,8 +70,12 @@ Requires JDK 17+ and the Android SDK (platform 36).
 
 ```bash
 ./gradlew testDebugUnitTest assembleDebug   # debug APK → app/build/outputs/apk/debug/
+./gradlew assembleSideload                  # APK to install from a file → app/build/outputs/apk/sideload/
 ./gradlew bundleRelease                     # Play Store bundle → app/build/outputs/bundle/release/
 ```
+
+The `sideload` build is signed with a test key committed in the repo (`app/sideload-test.keystore`),
+so each new APK installs as an update. Google Play builds use your own key from `keystore.properties`.
 
 `./gradlew testDebugUnitTest` also renders every screen to `app/build/screenshots/` (Robolectric),
 so you can review the UI without a phone.

@@ -331,7 +331,7 @@ private fun PermissionsStep(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(20.dp))
-        PermissionCard(1, "🪟", R.string.perm_overlay_title, R.string.perm_overlay_body, state.overlay, onAllowOverlay)
+        PermissionCard(1, "📲", R.string.perm_overlay_title, R.string.perm_overlay_body, state.overlay, onAllowOverlay)
         Spacer(Modifier.height(12.dp))
         PermissionCard(2, "📊", R.string.perm_usage_title, R.string.perm_usage_body, state.usage, onAllowUsage)
         AnimatedVisibility(state.showRestrictedHelp) {

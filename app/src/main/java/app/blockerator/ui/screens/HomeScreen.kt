@@ -25,6 +25,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -104,7 +105,14 @@ private fun Header(protection: Protection, onSettings: () -> Unit) {
             }
             Pill(stringResource(text), bg, MaterialTheme.colorScheme.onSurface, dot = dot)
         }
-        FilledTonalIconButton(onClick = onSettings, modifier = Modifier.size(48.dp)) {
+        FilledTonalIconButton(
+            onClick = onSettings,
+            modifier = Modifier.size(48.dp),
+            colors = IconButtonDefaults.filledTonalIconButtonColors(
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            ),
+        ) {
             Icon(Icons.Rounded.Settings, stringResource(R.string.settings))
         }
     }
@@ -178,8 +186,13 @@ private fun TodayHero(state: HomeState) {
                         .padding(horizontal = 12.dp, vertical = 10.dp)
                 ) {
                     Text(
-                        stringResource(R.string.today_next, state.nextChallengeAt),
-                        style = MaterialTheme.typography.labelLarge,
+                        stringResource(R.string.today_next_label),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = Brand.onDarkMuted,
+                    )
+                    Text(
+                        stringResource(R.string.today_next_at, state.nextChallengeAt),
+                        style = MaterialTheme.typography.titleLarge,
                         color = Color.White,
                     )
                     Text(

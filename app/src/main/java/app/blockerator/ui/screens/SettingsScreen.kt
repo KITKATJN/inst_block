@@ -23,6 +23,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -170,7 +171,7 @@ private fun SliderRow(
         Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
         Text(format(value), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
     }
-    val steps = ((range.last - range.first) / step) - 1
+    // Continuous track (no tick marks); values are snapped to the step in onValueChange.
     Slider(
         value = value.coerceIn(range).toFloat(),
         onValueChange = { v ->
@@ -178,6 +179,6 @@ private fun SliderRow(
             if (snapped != value) onChange(snapped.coerceIn(range))
         },
         valueRange = range.first.toFloat()..range.last.toFloat(),
-        steps = steps.coerceAtLeast(0),
+        colors = SliderDefaults.colors(inactiveTrackColor = MaterialTheme.colorScheme.surfaceVariant),
     )
 }

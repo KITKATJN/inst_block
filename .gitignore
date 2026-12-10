@@ -10,3 +10,6 @@ build/
 captures/
 .kotlin/
 dist/
+
+# Test-only signing key for sideloaded builds (not secret, never used for Play)
+!app/sideload-test.keystore
