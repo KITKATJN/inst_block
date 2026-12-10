@@ -2,140 +2,133 @@ package app.blockerator.ui
 
 import android.content.Intent
 import android.os.Bundle
-import android.os.CountDownTimer
-import android.view.inputmethod.EditorInfo
-import android.view.inputmethod.InputMethodManager
-import androidx.activity.addCallback
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import app.blockerator.R
 import app.blockerator.core.ChallengeGenerator
 import app.blockerator.core.Problem
 import app.blockerator.core.Rules
 import app.blockerator.data.Prefs
-import app.blockerator.service.GuardService
-import app.blockerator.databinding.ActivityChallengeBinding
+import app.blockerator.ui.screens.ChallengeScreen
+import app.blockerator.ui.screens.ChallengeUi
+import app.blockerator.ui.theme.BlockeratorTheme
+import kotlinx.coroutines.delay
 import kotlin.math.max
 
 /**
- * Shown on top of Instagram when the time limit is reached ("gate"), or before changing
- * settings in strict mode. Solve the problem(s) to continue; the next one will be harder.
+ * Shown on top of Instagram when the time limit is reached, or before Settings in strict mode.
+ * Solve the problem(s) to continue; the next challenge will be harder.
  */
-class ChallengeActivity : AppCompatActivity() {
+class ChallengeActivity : ComponentActivity() {
 
-    private lateinit var b: ActivityChallengeBinding
-    private lateinit var prefs: Prefs
+    private val prefs by lazy { Prefs.get(this) }
     private val generator = ChallengeGenerator()
 
     private var isGate = true
-    private var level = 1
-    private var required = 1
-    private var solved = 0
-    private var wrong = 0
-    private lateinit var problem: Problem
-    private var cooldown: CountDownTimer? = null
+    private var level by mutableIntStateOf(1)
+    private var required by mutableIntStateOf(1)
+    private var solved by mutableIntStateOf(0)
+    private var wrong by mutableIntStateOf(0)
+    private var problem by mutableStateOf(Problem("", 0))
+    private var input by mutableStateOf("")
+    private var feedback by mutableStateOf<String?>(null)
+    private var feedbackGood by mutableStateOf(false)
+    private var cooldownUntil by mutableStateOf(0L)
+    private var cooldownSeconds by mutableIntStateOf(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        b = ActivityChallengeBinding.inflate(layoutInflater)
-        setContentView(b.root)
-        b.root.padForSystemBars()
-        prefs = Prefs.get(this)
-
-        b.submitButton.setOnClickListener { submit() }
-        b.answerInput.setOnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_DONE) { submit(); true } else false
-        }
-        b.leaveButton.setOnClickListener { leave() }
-        onBackPressedDispatcher.addCallback(this) { leave() }
-
         setup(intent)
+        setContent {
+            BlockeratorTheme(dark = true) {
+                BackHandler { leave() }
+                LaunchedEffect(cooldownUntil) {
+                    while (true) {
+                        val left = cooldownUntil - System.currentTimeMillis()
+                        cooldownSeconds = if (left > 0) ((left + 999) / 1000).toInt() else 0
+                        if (left <= 0) break
+                        delay(200)
+                    }
+                }
+                val usedMin = (prefs.usedTodayMs / 60_000L).toInt()
+                ChallengeScreen(
+                    ui = ChallengeUi(
+                        level = level,
+                        title = if (isGate) getString(R.string.challenge_title_gate, usedMin)
+                        else getString(R.string.challenge_title_settings),
+                        subtitle = getString(
+                            if (isGate) R.string.challenge_subtitle_gate else R.string.challenge_subtitle_settings
+                        ),
+                        problem = problem.text,
+                        solved = solved,
+                        required = required,
+                        input = input,
+                        feedback = feedback,
+                        feedbackGood = feedbackGood,
+                        cooldownSeconds = cooldownSeconds,
+                        wrongCount = wrong,
+                        leaveLabel = getString(if (isGate) R.string.challenge_leave else R.string.challenge_cancel),
+                    ),
+                    onDigit = { if (input.length < 7) input += it },
+                    onBackspace = { input = input.dropLast(1) },
+                    onSubmit = ::submit,
+                    onLeave = ::leave,
+                )
+            }
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        setIntent(intent)
-        setup(intent)
+        // The guard may re-send the same gate; only reset if something actually changed.
+        val purposeChanged = (intent.getStringExtra(EXTRA_PURPOSE) != PURPOSE_SETTINGS) != isGate
+        if (purposeChanged || levelFor(intent) != level) {
+            setIntent(intent)
+            setup(intent)
+        }
     }
 
-    override fun onDestroy() {
-        cooldown?.cancel()
-        GuardService.onGateClosed()
-        super.onDestroy()
-    }
+    private fun levelFor(intent: Intent): Int =
+        if (intent.getStringExtra(EXTRA_PURPOSE) == PURPOSE_SETTINGS) STRICT_LEVEL
+        else max(1, Rules.requiredLevel(prefs.usedTodayMs, prefs.freeMinutes, prefs.stepMinutes))
 
     private fun setup(intent: Intent) {
         isGate = intent.getStringExtra(EXTRA_PURPOSE) != PURPOSE_SETTINGS
-        val usedMin = minutesOf(prefs.usedTodayMs)
-        level = if (isGate) {
-            max(1, Rules.requiredLevel(prefs.usedTodayMs, prefs.freeMinutes, prefs.stepMinutes))
-        } else {
-            STRICT_LEVEL
-        }
+        level = levelFor(intent)
         required = Rules.problemsForLevel(level)
         solved = 0
-        wrong = 0
-
-        b.title.text = if (isGate) getString(R.string.challenge_title_gate, usedMin)
-        else getString(R.string.challenge_title_settings)
-        b.subtitle.text = if (isGate) getString(R.string.challenge_subtitle_gate)
-        else getString(R.string.challenge_subtitle_settings)
-        b.levelText.text = getString(R.string.challenge_level, level)
-        b.leaveButton.setText(if (isGate) R.string.challenge_leave else R.string.challenge_cancel)
-        nextProblem()
-    }
-
-    private fun nextProblem() {
+        feedback = null
         problem = generator.generate(level)
-        b.problemText.text = getString(R.string.challenge_problem, problem.text)
-        b.progressText.text = getString(R.string.challenge_progress, solved + 1, required)
-        b.answerInput.text = null
-        b.answerInput.requestFocus()
-        b.answerInput.post {
-            getSystemService(InputMethodManager::class.java)
-                ?.showSoftInput(b.answerInput, InputMethodManager.SHOW_IMPLICIT)
-        }
+        input = ""
     }
 
     private fun submit() {
-        if (!b.submitButton.isEnabled) return
-        val value = b.answerInput.text?.toString()?.trim()?.toIntOrNull() ?: return
+        val value = input.toIntOrNull() ?: return
+        if (System.currentTimeMillis() < cooldownUntil) return
         if (value == problem.answer) {
             solved++
             if (solved >= required) {
-                success()
-            } else {
-                feedback(R.string.challenge_correct_more, R.color.good)
-                nextProblem()
+                success(); return
             }
+            feedback = getString(R.string.challenge_correct_more)
+            feedbackGood = true
         } else {
             wrong++
             solved = 0 // a mistake restarts the series
-            feedback(R.string.challenge_wrong, R.color.bad)
-            nextProblem()
-            startCooldown(Rules.wrongAnswerCooldownMs(wrong))
+            feedback = getString(R.string.challenge_wrong)
+            feedbackGood = false
+            cooldownUntil = System.currentTimeMillis() + Rules.wrongAnswerCooldownMs(wrong)
         }
-    }
-
-    private fun feedback(text: Int, color: Int) {
-        b.feedbackText.setText(text)
-        b.feedbackText.setTextColor(ContextCompat.getColor(this, color))
-    }
-
-    private fun startCooldown(ms: Long) {
-        cooldown?.cancel()
-        b.submitButton.isEnabled = false
-        cooldown = object : CountDownTimer(ms, 250) {
-            override fun onTick(left: Long) {
-                b.submitButton.text = getString(R.string.challenge_wait, (left / 1000) + 1)
-            }
-            override fun onFinish() {
-                b.submitButton.isEnabled = true
-                b.submitButton.setText(R.string.challenge_submit)
-            }
-        }.start()
+        problem = generator.generate(level)
+        input = ""
     }
 
     private fun success() {
@@ -149,11 +142,7 @@ class ChallengeActivity : AppCompatActivity() {
     }
 
     private fun leave() {
-        if (isGate) {
-            goHome()
-        } else {
-            setResult(RESULT_CANCELED)
-        }
+        if (isGate) goHome() else setResult(RESULT_CANCELED)
         finish()
     }
 

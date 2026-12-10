@@ -4,11 +4,10 @@ _Last updated: December 2026_
 
 Blockerator helps you limit the time you spend scrolling Instagram.
 
-**What the app accesses.** Blockerator uses Android's Accessibility Service API to detect which
-app is in the foreground, so it knows when Instagram is open and can show a pause screen or a
-math challenge over it. If you turn on the optional "Count only Reels" mode, it also checks the
-identifiers of on-screen elements in Instagram to tell whether Reels are showing. It does not
-read your messages, passwords, or anything you type, and it does not record your screen.
+**What the app accesses.** Blockerator uses Android's "Usage access" to see which app is in
+the foreground, so it knows when Instagram is open. It sees app names only, never what is on your
+screen, your messages or anything you type. It uses "Display over other apps" to show a pause
+screen or a math challenge on top of Instagram.
 
 **What the app stores.** Your settings and the number of minutes you spent in Instagram each day
 (up to the last 90 days) are stored only on your device, so the app can show your progress and

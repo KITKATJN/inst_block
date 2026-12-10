@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brand">#5B4BDB</color>
-    <color name="brand_dark">#C6BFFF</color>
-    <color name="brand_container">#E4DFFF</color>
-    <color name="icon_background">#2A1F7A</color>
-    <color name="good">#2E7D32</color>
-    <color name="bad">#C62828</color>
-    <color name="breath">#335B4BDB</color>
+    <color name="icon_background">#3A2BB8</color>
+    <color name="window_light">#F6F5FB</color>
+    <color name="gate_background">#1A1640</color>
 </resources>

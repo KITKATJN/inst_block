@@ -25,22 +25,20 @@ Enroll in **Play App Signing** (the default). Back up `upload.jks` and the passw
 
 Raise `versionCode` in `app/build.gradle.kts` for every upload.
 
-## 3. Accessibility API: the part that needs the most care
-Google restricts the AccessibilityService API. Blockerator isn't an accessibility tool
-(`android:isAccessibilityTool="false"`), so you must:
-- **Prominent disclosure in the app.** This is already built in: the "Before you turn it on"
-  dialog appears before the user is sent to Accessibility settings and says what is accessed and
-  that nothing leaves the device. Don't remove it.
-- **Fill in the Accessibility declaration** in Play Console (App content → Sensitive permissions
-  and APIs). Describe it as: *"Detects when Instagram is in the foreground to time the session and
-  show a pause screen / math challenge over it (digital wellbeing). Reads only the foreground
-  app's package name, plus Instagram's view ids if the user turns on the optional Reels-only
-  mode. No data is collected or transmitted."*
-- **Record a short video** (YouTube unlisted link): open Blockerator → disclosure dialog → enable
-  the service → open Instagram → breathing pause → math challenge. Reviewers ask for this.
+## 3. Sensitive permissions
+Blockerator doesn't use the Accessibility API. It uses:
+- **Usage access** (`PACKAGE_USAGE_STATS`) to see which app is in front.
+- **Display over other apps** (`SYSTEM_ALERT_WINDOW`) to show the pause and challenge on top.
+- **A foreground service of type `specialUse`.** Fill in the *Foreground service permissions*
+  declaration in Play Console (App content). Describe it as: *"Digital wellbeing: while the
+  user's self-set Instagram limit is active, the service checks which app is in front once a
+  second and shows a breathing pause or a math challenge. A low-priority notification shows that
+  protection is on."* Attach a short video: setup → open Instagram → pause → challenge.
+
+The in-app setup explains each permission before it sends the user to the settings page.
 
 ## 4. App content forms
-- **Privacy policy:** required because of the accessibility API. Host
+- **Privacy policy:** required because the app uses usage access. Host
   [PRIVACY_POLICY.md](PRIVACY_POLICY.md) at a public URL (e.g. GitHub Pages or a Google Site).
 - **Data safety:** "No data collected" and "No data shared". All data stays on the device and the
   app has no internet permission.
@@ -69,15 +67,14 @@ Google restricts the AccessibilityService API. Blockerator isn't an accessibilit
   > Built on the four laws of behavior change from Atomic Habits. Private by design: no account,
   > no internet access, nothing leaves your phone.
   >
-  > Blockerator uses the Accessibility Service API only to detect when Instagram is open. It
-  > does not read your messages or anything you type.
+  > Blockerator uses Usage access only to detect when Instagram is open. It never sees what's
+  > on your screen.
 - **Graphics:** 512×512 icon, 1024×500 feature graphic, at least 2 phone screenshots (main screen,
   challenge, pause screen, habit guide).
 
 ## 6. Before submitting
-- [ ] Test on at least one real phone: enable the guard, open Instagram, wait for the free minutes,
+- [ ] Test on at least one real phone: run the setup, open Instagram, wait for the free minutes,
       solve a challenge, answer wrong, check the pause screen, reboot the phone and check again.
-- [ ] Test the Reels-only mode against the current Instagram version. If it doesn't detect Reels,
-      update `REELS_ID_MARKERS` in `GuardService.kt` (check view ids with Android Studio's Layout
-      Inspector or `adb shell uiautomator dump`).
+- [ ] On Samsung / Xiaomi / Huawei, check that the guard survives a few hours with the screen off.
+      If it doesn't, set Blockerator's battery usage to "Unrestricted".
 - [ ] `versionCode` bumped, release bundle signed, privacy policy URL live.

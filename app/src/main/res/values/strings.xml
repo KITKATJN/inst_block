@@ -1,51 +1,112 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Blockerator</string>
-    <string name="tagline">Stop the endless scroll. Make the habit invisible, unattractive, difficult and unsatisfying.</string>
 
-    <!-- Accessibility service -->
-    <string name="accessibility_label">Blockerator scroll guard</string>
-    <string name="accessibility_description">Blockerator uses this to see when Instagram is open, so it can time your session and show a math challenge when your limit is reached. It only looks at which app is in front (and, in the optional Reels-only mode, whether Instagram is showing Reels). Nothing is recorded, stored or sent off your phone.</string>
-
-    <!-- Prominent disclosure (required by Google Play before enabling accessibility) -->
-    <string name="disclosure_title">Before you turn it on</string>
-    <string name="disclosure_body">Blockerator uses Android\'s Accessibility Service API to detect when Instagram is in the foreground. This is how it times your scrolling and puts the pause screen and math challenges on top of Instagram.\n\n• It reads only the name of the app on screen, and — only if you turn on Reels-only mode — the screen layout of Instagram to tell whether Reels are showing.\n• It does not read your messages, passwords or anything you type.\n• All data (your minutes per day) stays on this phone. Nothing is collected or shared.\n\nOn the next screen, open “Installed apps” → “Blockerator scroll guard” and switch it on.</string>
-    <string name="disclosure_agree">I agree, open settings</string>
-    <string name="disclosure_decline">Not now</string>
-
-    <!-- Main -->
-    <string name="status_on">Protection is ON</string>
-    <string name="status_off">Protection is OFF</string>
-    <string name="status_on_body">Instagram is being timed. Challenges get harder the longer you scroll.</string>
-    <string name="status_off_body">Turn on the scroll guard so Blockerator can see when Instagram is open.</string>
-    <string name="status_paused_body">The guard is allowed, but blocking is switched off in Settings.</string>
-    <string name="enable_guard">Turn on scroll guard</string>
-    <string name="today_title">Today in Instagram</string>
-    <string name="today_minutes">%1$d min</string>
-    <string name="today_next">Next challenge at %1$d min (level %2$d)</string>
-    <string name="today_goal_ok">Within your daily goal of %1$d min</string>
-    <string name="today_goal_over">Over your daily goal of %1$d min — close it and go live a little</string>
-    <string name="streak_title">Habit tracker</string>
-    <plurals name="streak_days">
-        <item quantity="one">%1$d day in a row under your goal</item>
-        <item quantity="other">%1$d days in a row under your goal</item>
+    <!-- Notification -->
+    <string name="notif_channel">Protection status</string>
+    <string name="notif_channel_desc">A quiet, always-on notice that Blockerator is guarding Instagram. Android requires it so the guard keeps running.</string>
+    <string name="notif_title">Guarding Instagram</string>
+    <plurals name="notif_text">
+        <item quantity="one">%1$d min in Instagram today</item>
+        <item quantity="other">%1$d min in Instagram today</item>
     </plurals>
-    <string name="streak_note">Don\'t break the chain.</string>
-    <string name="streak_never_miss_twice">You missed yesterday. That\'s fine — just never miss twice.</string>
-    <string name="hide_title">Make it invisible</string>
-    <string name="hide_body">If you can\'t see it, you won\'t open it on autopilot. Move Instagram somewhere new — and keep moving it so your thumb never learns the way.</string>
-    <string name="hide_spot_empty">Tap Shuffle to get a new hiding spot for Instagram.</string>
-    <string name="hide_spot_format">Move Instagram to %1$s, into a folder called “%2$s”, %3$s.</string>
-    <string name="hide_stale">It\'s been a week — your thumb knows this spot now. Shuffle and move it again.</string>
-    <string name="hide_shuffle">Shuffle</string>
-    <string name="hide_guide">Habit guide</string>
+
+    <!-- Common -->
+    <string name="next">Continue</string>
+    <string name="back">Back</string>
+    <string name="done">Done</string>
     <string name="settings">Settings</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="seconds_short">%1$d s</string>
+    <string name="off">Off</string>
+
+    <!-- Setup: welcome -->
+    <string name="welcome_title">Take back your time from endless Reels</string>
+    <string name="welcome_body">Blockerator doesn\'t ban Instagram. It adds just enough friction that scrolling stops being automatic.</string>
+    <string name="welcome_f1_title">Free minutes, then a challenge</string>
+    <string name="welcome_f1_body">After your free time, keep scrolling only by solving a math problem. Each one is harder.</string>
+    <string name="welcome_f2_title">A breath before you open it</string>
+    <string name="welcome_f2_body">A short breathing pause breaks the thumb-to-icon reflex.</string>
+    <string name="welcome_f3_title">Built on Atomic Habits</string>
+    <string name="welcome_f3_body">Make it invisible, unattractive, difficult and unsatisfying.</string>
+    <string name="welcome_cta">Get started</string>
+    <string name="welcome_private">No account · no internet · nothing leaves your phone</string>
+
+    <!-- Setup: limits -->
+    <string name="limits_title">Set your limits</string>
+    <string name="limits_body">You can change these any time in Settings.</string>
+    <string name="limits_free">Free scrolling per day</string>
+    <string name="limits_step">A harder challenge every</string>
+    <string name="limits_goal">Daily goal (for your streak)</string>
+    <string name="ladder_title">How it escalates</string>
+    <string name="ladder_free">Scroll freely</string>
+    <string name="ladder_row_at">at %1$d min</string>
+    <string name="ladder_times">%1$s  (×%2$d in a row)</string>
+
+    <!-- Setup: permissions -->
+    <string name="perm_title">Two switches to turn on</string>
+    <string name="perm_body">Tap each button. Android opens the right page — flip the switch next to Blockerator, and you\'ll come straight back here.</string>
+    <string name="perm_overlay_title">Display over other apps</string>
+    <string name="perm_overlay_body">So the pause and the math challenge can appear on top of Instagram.</string>
+    <string name="perm_usage_title">Usage access</string>
+    <string name="perm_usage_body">So Blockerator can tell when Instagram is open and count the minutes. It sees only app names — never what\'s on screen.</string>
+    <string name="perm_allow">Allow</string>
+    <string name="perm_granted">Turned on</string>
+    <string name="perm_cta">Turn on protection</string>
+    <string name="perm_cta_waiting">Turn on both switches first</string>
+    <string name="restricted_title">Switch greyed out, or “Restricted setting”?</string>
+    <string name="restricted_why">Android does this for apps installed from a file instead of Google Play. It takes 20 seconds to unlock:</string>
+    <string name="restricted_step1">Tap Allow above once. If Android shows “Restricted setting”, tap OK.</string>
+    <string name="restricted_step2">Tap Open App info below.</string>
+    <string name="restricted_step3">Tap ⋮ in the top-right corner → Allow restricted settings, and confirm.</string>
+    <string name="restricted_step4">Come back and tap Allow again.</string>
+    <string name="restricted_open">Open App info</string>
+    <string name="restricted_no_menu">No ⋮ menu? Try Allow once more first — Android only shows the menu after it has blocked the switch once.</string>
+
+    <!-- Setup: invisible -->
+    <string name="invisible_title">Now, make it invisible</string>
+    <string name="invisible_body">You open Instagram because you see it. Move its icon somewhere dull and out of reach — Android doesn\'t let apps move icons, so this one is on you. It\'s part of what makes it work.</string>
+    <string name="invisible_spot_label">Your hiding spot</string>
+    <string name="invisible_finish">I moved it — finish</string>
+    <string name="invisible_later">I\'ll do it later</string>
+
+    <!-- Home -->
+    <string name="status_on">Protection on</string>
+    <string name="status_off">Protection off</string>
+    <string name="status_paused">Paused</string>
+    <string name="fix_title">Protection is off</string>
+    <string name="fix_body">A permission was turned off. Blockerator can\'t see or stop Instagram until it\'s back on.</string>
+    <string name="fix_cta">Fix it</string>
+    <string name="paused_title">Blocking is paused</string>
+    <string name="paused_body">Instagram isn\'t being timed right now.</string>
+    <string name="paused_cta">Resume</string>
+    <string name="today_label">Today in Instagram</string>
+    <string name="today_of_goal">of %1$d min</string>
+    <string name="today_ok">Within your goal</string>
+    <string name="today_close">Almost at your goal</string>
+    <string name="today_over">Over your goal</string>
+    <string name="today_next">Next challenge at %1$d min</string>
+    <string name="today_level">Level %1$d · %2$s</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d day streak</item>
+        <item quantity="other">%1$d day streak</item>
+    </plurals>
+    <string name="streak_sub">Days in a row under %1$d min</string>
+    <string name="streak_never_miss_twice">Missed yesterday? Fine. Just never miss twice.</string>
+    <string name="week_title">Last 7 days</string>
+    <string name="hide_title">Hiding spot</string>
+    <string name="hide_empty">Get a random new place to hide Instagram on your phone.</string>
+    <string name="hide_stale">A week in the same spot — your thumb knows the way now. Move it again.</string>
+    <string name="hide_shuffle">New spot</string>
+    <string name="guide_card_title">Break the habit</string>
+    <string name="guide_card_body">The 4 laws of Atomic Habits, reversed — plus a checklist.</string>
+    <string name="spot_format">%1$s, in a folder called “%2$s”, %3$s.</string>
 
     <string-array name="hide_pages">
-        <item>the very last home screen page</item>
-        <item>the second-to-last home screen page</item>
-        <item>the app drawer only (remove it from every home screen)</item>
-        <item>home screen page 3 or later</item>
+        <item>Last home screen page</item>
+        <item>Second-to-last home screen page</item>
+        <item>App drawer only (remove it from every home screen)</item>
+        <item>Home screen page 3 or later</item>
     </string-array>
     <string-array name="hide_folders">
         <item>Boring stuff</item>
@@ -56,73 +117,69 @@
         <item>Admin</item>
     </string-array>
     <string-array name="hide_positions">
-        <item>as the last icon in the folder</item>
-        <item>on the second page of the folder</item>
-        <item>next to the most boring apps you have</item>
-        <item>in the bottom corner, away from your thumb</item>
+        <item>as the last icon</item>
+        <item>on the folder\'s second page</item>
+        <item>next to your dullest apps</item>
+        <item>far from your thumb</item>
     </string-array>
 
     <!-- Settings -->
-    <string name="settings_title">Settings</string>
-    <string name="settings_enabled">Block Instagram</string>
-    <string name="settings_free">Free scrolling per day: %1$d min</string>
-    <string name="settings_free_hint">After this, the first (easy) challenge appears.</string>
-    <string name="settings_step">New, harder challenge every: %1$d min</string>
-    <string name="settings_pause">Pause before opening: %1$d s</string>
-    <string name="settings_pause_off">Pause before opening: off</string>
-    <string name="settings_goal">Daily goal: at most %1$d min</string>
-    <string name="settings_reels">Count only Reels (experimental)</string>
-    <string name="settings_reels_hint">Time is counted only while Reels are on screen. Detection depends on Instagram\'s layout and may stop working after an Instagram update.</string>
+    <string name="settings_protection">Block Instagram</string>
+    <string name="settings_protection_body">Turn off to pause all timing and challenges.</string>
+    <string name="settings_limits">Limits</string>
+    <string name="settings_free">Free scrolling per day</string>
+    <string name="settings_step">Harder challenge every</string>
+    <string name="settings_goal">Daily goal</string>
+    <string name="settings_friction">Friction</string>
+    <string name="settings_pause">Breathing pause when opening</string>
     <string name="settings_strict">Strict mode</string>
-    <string name="settings_strict_hint">Commitment device: opening Settings requires solving a hard challenge first, so you can\'t lift the limit in a weak moment.</string>
+    <string name="settings_strict_body">Settings open only after a hard challenge — so you can\'t lift the limit in a weak moment.</string>
     <string name="settings_replacement">Instead of scrolling, I will…</string>
-    <string name="settings_replacement_hint">e.g. read one page, do 10 push-ups, text a friend</string>
-    <string name="done">Done</string>
+    <string name="settings_replacement_hint">read one page · 10 push-ups · text a friend</string>
+    <string name="settings_permissions">Permissions</string>
+    <string name="settings_permissions_ok">All set</string>
+    <string name="settings_permissions_missing">Something is off — tap to fix</string>
 
     <!-- Challenge -->
     <string name="challenge_title_gate">%1$d minutes of scrolling today</string>
     <string name="challenge_title_settings">Strict mode is on</string>
-    <string name="challenge_subtitle_gate">Solve this to keep going. The next one will be harder.</string>
-    <string name="challenge_subtitle_settings">Solve this to change your settings.</string>
+    <string name="challenge_subtitle_gate">Solve it to keep going. The next one will be harder.</string>
+    <string name="challenge_subtitle_settings">Solve it to change your settings.</string>
     <string name="challenge_level">Level %1$d</string>
-    <string name="challenge_problem">%1$s = ?</string>
-    <string name="challenge_progress">Problem %1$d of %2$d</string>
-    <string name="challenge_answer_hint">Your answer</string>
-    <string name="challenge_submit">Check</string>
+    <string name="challenge_correct_more">Correct! One more…</string>
+    <string name="challenge_wrong">Not quite — new problem.</string>
     <string name="challenge_wait">Wait %1$d s</string>
-    <string name="challenge_correct_more">Correct! Next one…</string>
-    <string name="challenge_wrong">Not quite. New problem — start over.</string>
     <string name="challenge_leave">I\'m done for now</string>
     <string name="challenge_cancel">Cancel</string>
 
     <!-- Pause -->
-    <string name="pause_breathe_in">Breathe in…</string>
-    <string name="pause_breathe_out">Breathe out…</string>
+    <string name="pause_breathe_in">Breathe in</string>
+    <string name="pause_breathe_out">Breathe out</string>
     <string name="pause_question">Do you really want to scroll right now?</string>
-    <string name="pause_usage">You\'ve spent %1$d min in Instagram today.</string>
-    <string name="pause_replacement">Instead, you said you\'d: %1$s</string>
+    <string name="pause_usage">%1$d min in Instagram today</string>
+    <string name="pause_instead">Instead: %1$s</string>
     <string name="pause_not_now">Not now</string>
-    <string name="pause_wait">Open Instagram (%1$d s)</string>
+    <string name="pause_wait">Open Instagram · %1$d</string>
     <string name="pause_continue">Open Instagram anyway</string>
 
-    <!-- Habit guide -->
+    <!-- Guide -->
     <string name="guide_title">Break the scrolling habit</string>
-    <string name="guide_intro">Bad habits run on a loop: cue → craving → response → reward. To break one, flip the four laws of behavior change.</string>
-    <string name="guide_invisible_title">1. Make it invisible (remove the cue)</string>
-    <string name="guide_invisible_body">You open Instagram because you see it. Get it off your home screen and out of your dock, bury it in a dull folder, and move it again every week — Blockerator gives you a new random spot each time you tap Shuffle. Turn off its notifications so it can\'t call you back.</string>
-    <string name="guide_unattractive_title">2. Make it unattractive (reframe the craving)</string>
-    <string name="guide_unattractive_body">Reels are designed to never end. Before opening, Blockerator shows a short breathing pause and how much time you\'ve already spent today. Turning your screen grayscale also makes the feed far less tempting.</string>
-    <string name="guide_difficult_title">3. Make it difficult (add friction)</string>
-    <string name="guide_difficult_body">After your free minutes, each extra stretch of scrolling costs a math problem — and the problems keep getting harder. Strict mode is a commitment device: you decide now, while you\'re calm, so future-you can\'t quietly raise the limit.</string>
-    <string name="guide_unsatisfying_title">4. Make it unsatisfying (no reward)</string>
-    <string name="guide_unsatisfying_body">Track your streak of days under your goal and try not to break the chain. If you slip, never miss twice. Pick a replacement habit — the pause screen will suggest it every time you reach for the feed.</string>
-    <string name="guide_checklist_title">Checklist</string>
+    <string name="guide_intro">Every habit runs on a loop: cue → craving → response → reward. To break one, flip the four laws of behavior change.</string>
+    <string name="guide_1_title">Make it invisible</string>
+    <string name="guide_1_body">You open Instagram because you see it. Take it off your home screen and dock, bury it in a dull folder, and move it every week. Turn off its notifications so it can\'t call you back.</string>
+    <string name="guide_2_title">Make it unattractive</string>
+    <string name="guide_2_body">Reels are designed to never end. The breathing pause shows what you\'ve already spent today. A grayscale screen makes the feed far less tempting.</string>
+    <string name="guide_3_title">Make it difficult</string>
+    <string name="guide_3_body">After your free minutes, every extra stretch costs a math problem — and they keep getting harder. Strict mode locks in your decision while you\'re calm.</string>
+    <string name="guide_4_title">Make it unsatisfying</string>
+    <string name="guide_4_body">Keep your streak alive and don\'t break the chain. If you slip, never miss twice. Pick a replacement habit — the pause screen will suggest it.</string>
+    <string name="guide_checklist">Your checklist</string>
     <string name="check_off_home">Instagram is off my home screen and dock</string>
-    <string name="check_folder">It\'s hidden in a boring folder (and I move it weekly)</string>
+    <string name="check_folder">It\'s in a boring folder, and I move it weekly</string>
     <string name="check_notifications">Instagram notifications are off</string>
     <string name="check_logout">I log out after each session</string>
-    <string name="check_grayscale">Grayscale / bedtime mode is on in the evening</string>
+    <string name="check_grayscale">Grayscale / bedtime mode in the evening</string>
     <string name="check_charger">My phone charges outside the bedroom</string>
-    <string name="guide_notifications">Instagram notification settings</string>
+    <string name="guide_notifications">Turn off Instagram notifications</string>
     <string name="guide_app_info">Instagram app info</string>
 </resources>

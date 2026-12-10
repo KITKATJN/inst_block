@@ -35,10 +35,19 @@ class Prefs private constructor(private val sp: SharedPreferences) {
         get() = sp.getInt(K_GOAL, 20)
         set(v) = sp.edit { putInt(K_GOAL, v) }
 
-    /** Experimental: only count time while Reels are on screen. */
-    var reelsOnly: Boolean
-        get() = sp.getBoolean(K_REELS_ONLY, false)
-        set(v) = sp.edit { putBoolean(K_REELS_ONLY, v) }
+    /** The first-run setup has been completed. */
+    var setupDone: Boolean
+        get() = sp.getBoolean(K_SETUP_DONE, false)
+        set(v) = sp.edit { putBoolean(K_SETUP_DONE, v) }
+
+    /** The user already tried to grant these once (to show restricted-settings help). */
+    var attemptedOverlay: Boolean
+        get() = sp.getBoolean(K_TRIED_OVERLAY, false)
+        set(v) = sp.edit { putBoolean(K_TRIED_OVERLAY, v) }
+
+    var attemptedUsage: Boolean
+        get() = sp.getBoolean(K_TRIED_USAGE, false)
+        set(v) = sp.edit { putBoolean(K_TRIED_USAGE, v) }
 
     /** Commitment device: changing settings needs a hard challenge first. */
     var strictMode: Boolean
@@ -131,7 +140,9 @@ class Prefs private constructor(private val sp: SharedPreferences) {
         private const val K_STEP = "step_minutes"
         private const val K_PAUSE = "pause_seconds"
         private const val K_GOAL = "daily_goal_minutes"
-        private const val K_REELS_ONLY = "reels_only"
+        private const val K_SETUP_DONE = "setup_done"
+        private const val K_TRIED_OVERLAY = "tried_overlay"
+        private const val K_TRIED_USAGE = "tried_usage"
         private const val K_STRICT = "strict_mode"
         private const val K_REPLACEMENT = "replacement_habit"
         private const val K_DAY = "day"

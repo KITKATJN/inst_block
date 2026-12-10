@@ -44,20 +44,24 @@ reminder, and you move the icon yourself. Doing the move by hand is part of what
 
 ## How it works
 
-- `GuardService` is an Android **AccessibilityService**. It only uses the package name of the app
-  in front. While Instagram is open it adds time to today's total once a second, and it puts
-  `PauseActivity` or `ChallengeActivity` on top of Instagram when needed.
-- **Reels-only mode (experimental):** time counts only while Instagram shows a view whose id
-  starts with `clips_viewer`. That depends on Instagram's internal layout and may break when
-  Instagram updates. That's why it's off by default.
+- **First launch** walks you through four steps: welcome, your limits, two permissions, and a
+  hiding spot. For each permission, Blockerator opens the right settings page. As soon as you
+  flip the switch it brings you back automatically.
+- **Permissions** (no Accessibility, nothing scary):
+  - *Display over other apps*: to show the pause and the challenge on top of Instagram.
+  - *Usage access*: to see which app is open. It sees app names only, never screen content.
+  - *Notifications* (optional): a quiet "Guarding Instagram · 12 min today" notice.
+- `GuardService` is a foreground service. While the screen is on, it checks the foreground app
+  once a second using `UsageStatsManager` events. It counts Instagram time and opens
+  `PauseActivity` or `ChallengeActivity` on top when needed. It restarts after a reboot.
 - Everything is stored in `SharedPreferences` on the device. There's no network permission at all.
 
 ```
 app/src/main/java/app/blockerator/
 ├── core/        Rules (escalation, streaks), ChallengeGenerator, History  ← pure Kotlin, unit-tested
 ├── data/        Prefs: settings + today's usage
-├── service/     GuardService: the accessibility service
-└── ui/          Main, Settings, Habit guide, Challenge and Pause screens
+├── guard/       GuardService, ForegroundDetector, Permissions, BootReceiver
+└── ui/          Jetpack Compose: setup, home, settings, habit guide, challenge and pause gates
 ```
 
 ## Build
@@ -69,12 +73,14 @@ Requires JDK 17+ and the Android SDK (platform 36).
 ./gradlew bundleRelease                     # Play Store bundle → app/build/outputs/bundle/release/
 ```
 
-Install the debug APK on a phone (`adb install app/build/outputs/apk/debug/app-debug.apk`), open
-Blockerator, tap **Turn on scroll guard** and enable *Blockerator scroll guard* in Accessibility
-settings. Then open Instagram.
+`./gradlew testDebugUnitTest` also renders every screen to `app/build/screenshots/` (Robolectric),
+so you can review the UI without a phone.
 
-> On Android 13+ a sideloaded APK can't get the accessibility permission until you allow it:
-> Settings → Apps → Blockerator → ⋮ → **Allow restricted settings**. Apps installed from Google
-> Play don't need this step.
+Install the APK, open Blockerator and follow the setup.
+
+> **Installed from a file instead of Google Play?** On Android 15, these switches can be greyed
+> out ("Restricted setting"). The setup screen detects this and shows the fix: App info → ⋮ →
+> **Allow restricted settings**. Apps installed from Google Play (including internal testing)
+> never see this.
 
 Publishing to Google Play: see [docs/PLAY_STORE.md](docs/PLAY_STORE.md).
