@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.blockerator.R
+import app.blockerator.guard.AppInfo
 import app.blockerator.ui.AppCard
 import app.blockerator.ui.EmojiBadge
 import app.blockerator.ui.SectionLabel
@@ -45,8 +46,8 @@ val CHECKLIST = listOf(
 fun GuideScreen(
     checked: Set<String>,
     onToggle: (String, Boolean) -> Unit,
-    onNotifications: () -> Unit,
-    onAppInfo: () -> Unit,
+    apps: List<AppInfo>,
+    onNotifications: (String) -> Unit,
     onBack: () -> Unit,
 ) {
     Column(
@@ -95,12 +96,21 @@ fun GuideScreen(
                         Text(stringResource(label), style = MaterialTheme.typography.bodyLarge)
                     }
                 }
-                Spacer(Modifier.height(12.dp))
-                FilledTonalButton(onClick = onNotifications, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
-                    Text("🔕  " + stringResource(R.string.guide_notifications))
-                }
-                FilledTonalButton(onClick = onAppInfo, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.guide_app_info))
+            }
+
+            if (apps.isNotEmpty()) {
+                SectionLabel(stringResource(R.string.guide_silence), Modifier.padding(top = 12.dp))
+                AppCard {
+                    apps.forEach { app ->
+                        Row(Modifier.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            AppIcon(app.pkg, app.label)
+                            Spacer(Modifier.width(14.dp))
+                            Text(app.label, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                            FilledTonalButton(onClick = { onNotifications(app.pkg) }, shape = RoundedCornerShape(14.dp)) {
+                                Text("🔕  " + stringResource(R.string.guide_notifications_short))
+                            }
+                        }
+                    }
                 }
             }
             Spacer(Modifier.height(24.dp))
@@ -116,7 +126,7 @@ private fun Law(number: Int, emoji: String, tint: Color, title: Int, body: Int) 
             Spacer(Modifier.width(14.dp))
             Column {
                 Text(
-                    "LAW $number",
+                    stringResource(R.string.guide_law, number),
                     style = MaterialTheme.typography.labelSmall,
                     color = tint,
                 )

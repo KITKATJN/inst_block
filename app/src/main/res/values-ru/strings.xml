@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Notification -->
+    <string name="notif_channel">Статус защиты</string>
+    <string name="notif_channel_desc">Тихое постоянное уведомление о том, что Blockerator следит за вашими приложениями. Android требует его, чтобы защита продолжала работать.</string>
+    <string name="notif_title_one">Следит за %1$s</string>
+
+    <!-- Common -->
+    <string name="next">Далее</string>
+    <string name="back">Назад</string>
+    <string name="settings">Настройки</string>
+    <string name="minutes_short">%1$d мин</string>
+    <string name="seconds_short">%1$d с</string>
+    <string name="off">Выкл.</string>
+
+    <!-- Setup: welcome -->
+    <string name="welcome_title">Верните себе время, которое съедает бесконечная лента</string>
+    <string name="welcome_body">Blockerator не запрещает приложения. Он добавляет ровно столько препятствий, чтобы листание перестало быть автоматическим.</string>
+    <string name="welcome_f1_title">Свободные минуты, потом задача</string>
+    <string name="welcome_f1_body">После свободного времени листать дальше можно, только решив пример. Каждый следующий сложнее.</string>
+    <string name="welcome_f2_title">Вдох перед тем, как открыть</string>
+    <string name="welcome_f2_body">Короткая дыхательная пауза ломает рефлекс «палец сам тянется к иконке».</string>
+    <string name="welcome_f3_title">По книге «Атомные привычки»</string>
+    <string name="welcome_f3_body">Сделайте привычку незаметной, непривлекательной, трудной и неприятной.</string>
+    <string name="welcome_cta">Начать</string>
+    <string name="welcome_private">Без аккаунта · без интернета · всё остаётся на телефоне</string>
+
+    <!-- Apps -->
+    <string name="apps_title">Какие приложения вас затягивают?</string>
+    <string name="apps_title_short">Блокируемые приложения</string>
+    <string name="apps_body">Время во всех них складывается в один дневной лимит, так что прыгать из ленты в ленту бесполезно.</string>
+    <string name="apps_search">Поиск приложений</string>
+    <string name="apps_selected">Блокируются</string>
+    <string name="apps_suggested">Часто отвлекают</string>
+    <string name="apps_all">Все приложения</string>
+    <string name="apps_none">Выберите хотя бы одно приложение</string>
+    <string name="apps_edit">Изменить</string>
+
+    <!-- Setup: limits -->
+    <string name="limits_title">Задайте лимиты</string>
+    <string name="limits_body">Их можно изменить в любой момент в настройках.</string>
+    <string name="limits_free">Свободное время в день</string>
+    <string name="limits_step">Задача сложнее каждые</string>
+    <string name="limits_goal">Цель на день (для серии)</string>
+    <string name="ladder_title">Как растёт сложность</string>
+    <string name="ladder_free">Листайте свободно</string>
+    <string name="ladder_free_range">0–%1$d мин</string>
+    <string name="ladder_level_short">У%1$d</string>
+    <string name="ladder_times">%1$s  (×%2$d подряд)</string>
+
+    <!-- Setup: permissions -->
+    <string name="perm_title">Включите два переключателя</string>
+    <string name="perm_body">Нажмите каждую кнопку. Android откроет нужную страницу — включите переключатель рядом с Blockerator, и вы сразу вернётесь сюда.</string>
+    <string name="perm_step">ШАГ %1$d</string>
+    <string name="perm_overlay_title">Поверх других приложений</string>
+    <string name="perm_overlay_body">Чтобы пауза и задача могли появляться поверх блокируемых приложений.</string>
+    <string name="perm_usage_title">Доступ к истории использования</string>
+    <string name="perm_usage_body">Чтобы Blockerator видел, когда открыто блокируемое приложение, и считал минуты. Он видит только названия приложений, но не содержимое экрана.</string>
+    <string name="perm_allow">Разрешить</string>
+    <string name="perm_granted">Включено</string>
+    <string name="perm_cta">Включить защиту</string>
+    <string name="perm_cta_waiting">Сначала включите оба переключателя</string>
+    <string name="restricted_title">Переключатель серый или «Настройка с ограниченным доступом»?</string>
+    <string name="restricted_why">Android так делает с приложениями, установленными из файла, а не из Google Play. Разблокировка займёт 20 секунд:</string>
+    <string name="restricted_step1">Нажмите «Разрешить» выше. Если Android покажет «Настройка с ограниченным доступом», нажмите ОК.</string>
+    <string name="restricted_step2">Нажмите «Открыть сведения о приложении» ниже.</string>
+    <string name="restricted_step3">Нажмите ⋮ в правом верхнем углу → «Разрешить настройки с ограниченным доступом» и подтвердите.</string>
+    <string name="restricted_step4">Вернитесь и снова нажмите «Разрешить».</string>
+    <string name="restricted_open">Открыть сведения о приложении</string>
+    <string name="restricted_no_menu">Нет меню ⋮? Сначала ещё раз нажмите «Разрешить»: Android показывает меню только после того, как один раз заблокировал переключатель.</string>
+
+    <!-- Setup: invisible -->
+    <string name="invisible_title">Теперь сделайте их незаметными</string>
+    <string name="invisible_body">Вы открываете эти приложения, потому что видите их. Переместите иконки в скучное и неудобное место. Android не позволяет приложениям двигать иконки, так что это сделаете вы сами — и именно это работает.</string>
+    <string name="invisible_spot_label">Ваш тайник</string>
+    <string name="invisible_finish">Переместил — готово</string>
+    <string name="invisible_later">Сделаю позже</string>
+
+    <!-- Home -->
+    <string name="status_on">Защита включена</string>
+    <string name="status_off">Защита выключена</string>
+    <string name="status_paused">На паузе</string>
+    <string name="fix_title">Защита выключена</string>
+    <string name="fix_body">Одно из разрешений отключено. Пока его не включить, Blockerator не видит и не может остановить ваши приложения.</string>
+    <string name="fix_cta">Исправить</string>
+    <string name="paused_title">Блокировка на паузе</string>
+    <string name="paused_body">Время в приложениях сейчас не считается.</string>
+    <string name="paused_cta">Возобновить</string>
+    <string name="today_label">Сегодня в ленте</string>
+    <string name="today_of_goal">из %1$d мин</string>
+    <string name="today_ok">В пределах цели</string>
+    <string name="today_close">Почти у цели</string>
+    <string name="today_over">Цель превышена</string>
+    <string name="today_next_label">Следующая задача</string>
+    <string name="today_next_at">на %1$d мин</string>
+    <string name="today_level">Уровень %1$d · %2$s</string>
+    <string name="streak_sub">Дней подряд меньше %1$d мин</string>
+    <string name="streak_never_miss_twice">Сорвались вчера? Ничего. Главное — не дважды подряд.</string>
+    <string name="week_title">Последние 7 дней</string>
+    <string name="hide_empty">Получите случайное новое место, чтобы спрятать приложения.</string>
+    <string name="hide_stale">Неделя на одном месте — палец уже запомнил дорогу. Переместите их снова.</string>
+    <string name="hide_shuffle">Новое место</string>
+    <string name="guide_card_title">Сломайте привычку</string>
+    <string name="guide_card_body">4 закона из «Атомных привычек» наоборот и чек-лист.</string>
+    <string name="spot_format">%1$s → папка «%2$s» → %3$s.</string>
+
+    <!-- Settings -->
+    <string name="settings_protection">Блокировка</string>
+    <string name="settings_protection_body">Выключите, чтобы приостановить подсчёт времени и задачи.</string>
+    <string name="settings_limits">Лимиты</string>
+    <string name="settings_free">Свободное время в день</string>
+    <string name="settings_step">Задача сложнее каждые</string>
+    <string name="settings_goal">Цель на день</string>
+    <string name="settings_friction">Препятствия</string>
+    <string name="settings_pause">Пауза при открытии</string>
+    <string name="settings_strict">Строгий режим</string>
+    <string name="settings_strict_body">Настройки и список приложений открываются только после сложной задачи — так лимит не снять в минуту слабости.</string>
+    <string name="settings_replacement">Вместо ленты я…</string>
+    <string name="settings_replacement_hint">прочитаю страницу · 10 отжиманий · напишу другу</string>
+    <string name="settings_app">Приложение</string>
+    <string name="settings_permissions">Разрешения</string>
+    <string name="settings_permissions_ok">Всё настроено</string>
+    <string name="settings_permissions_missing">Что-то выключено. Нажмите, чтобы исправить</string>
+    <string name="settings_language">Язык</string>
+
+    <!-- Challenge -->
+    <string name="challenge_title_gate">Сегодня %1$d мин в ленте</string>
+    <string name="challenge_title_settings">Включён строгий режим</string>
+    <string name="challenge_subtitle_gate">Решите, чтобы продолжить. Следующая будет сложнее.</string>
+    <string name="challenge_subtitle_settings">Решите, чтобы изменить настройки.</string>
+    <string name="challenge_level">Уровень %1$d</string>
+    <string name="challenge_correct_more">Верно! Ещё одна…</string>
+    <string name="challenge_wrong">Не совсем. Новая задача.</string>
+    <string name="challenge_leave">На сегодня хватит</string>
+    <string name="challenge_cancel">Отмена</string>
+
+    <!-- Pause -->
+    <string name="pause_breathe_in">Вдох</string>
+    <string name="pause_breathe_out">Выдох</string>
+    <string name="pause_question">Вы правда хотите листать прямо сейчас?</string>
+    <string name="pause_usage">Сегодня %1$d мин в ленте</string>
+    <string name="pause_instead">Вместо этого: %1$s</string>
+    <string name="pause_not_now">Не сейчас</string>
+    <string name="pause_wait">Открыть %1$s · %2$d</string>
+    <string name="pause_continue">Всё равно открыть %1$s</string>
+
+    <!-- Guide -->
+    <string name="guide_title">Сломайте привычку листать</string>
+    <string name="guide_intro">Любая привычка — это цикл: сигнал → желание → действие → награда. Чтобы сломать её, переверните четыре закона изменения поведения.</string>
+    <string name="guide_law">ЗАКОН %1$d</string>
+    <string name="guide_1_title">Сделайте незаметной</string>
+    <string name="guide_1_body">Вы открываете эти приложения, потому что видите их. Уберите их с главного экрана и из дока, спрячьте в скучную папку и перемещайте каждую неделю. Отключите уведомления, чтобы они не звали вас обратно.</string>
+    <string name="guide_2_title">Сделайте непривлекательной</string>
+    <string name="guide_2_body">Ленты созданы так, чтобы никогда не заканчиваться. Дыхательная пауза показывает, сколько времени вы уже потратили сегодня. Чёрно-белый экран делает их куда менее манящими.</string>
+    <string name="guide_3_title">Сделайте трудной</string>
+    <string name="guide_3_body">После свободных минут каждый следующий отрезок стоит задачи — и они становятся всё сложнее. Строгий режим закрепляет ваше решение, пока вы спокойны.</string>
+    <string name="guide_4_title">Сделайте неприятной</string>
+    <string name="guide_4_body">Поддерживайте серию и не разрывайте цепочку. Если сорвались — главное, не дважды подряд. Выберите замену привычке, и экран паузы будет её предлагать.</string>
+    <string name="guide_checklist">Ваш чек-лист</string>
+    <string name="guide_silence">Отключите уведомления</string>
+    <string name="guide_notifications_short">Уведомления</string>
+    <string name="check_off_home">Этих приложений нет на главном экране и в доке</string>
+    <string name="check_folder">Они в скучной папке, и я перемещаю их раз в неделю</string>
+    <string name="check_notifications">Их уведомления отключены</string>
+    <string name="check_logout">Я выхожу из аккаунта после каждого раза</string>
+    <string name="check_grayscale">Вечером чёрно-белый экран / режим сна</string>
+    <string name="check_charger">Телефон заряжается не в спальне</string>
+
+    <!-- Plurals -->
+    <plurals name="notif_title_many">
+        <item quantity="one">Следит за %1$d приложением</item>
+        <item quantity="few">Следит за %1$d приложениями</item>
+        <item quantity="many">Следит за %1$d приложениями</item>
+        <item quantity="other">Следит за %1$d приложениями</item>
+    </plurals>
+    <plurals name="notif_text">
+        <item quantity="one">Сегодня %1$d мин в ленте</item>
+        <item quantity="few">Сегодня %1$d мин в ленте</item>
+        <item quantity="many">Сегодня %1$d мин в ленте</item>
+        <item quantity="other">Сегодня %1$d мин в ленте</item>
+    </plurals>
+    <plurals name="apps_blocking">
+        <item quantity="one">Блокируется %1$d приложение</item>
+        <item quantity="few">Блокируются %1$d приложения</item>
+        <item quantity="many">Блокируются %1$d приложений</item>
+        <item quantity="other">Блокируются %1$d приложения</item>
+    </plurals>
+    <plurals name="apps_done">
+        <item quantity="one">Готово · %1$d приложение</item>
+        <item quantity="few">Готово · %1$d приложения</item>
+        <item quantity="many">Готово · %1$d приложений</item>
+        <item quantity="other">Готово · %1$d приложения</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Hiding spot parts -->
+    <string-array name="hide_pages">
+        <item>Последний экран рабочего стола</item>
+        <item>Предпоследний экран рабочего стола</item>
+        <item>Только в меню приложений (уберите со всех экранов)</item>
+        <item>Третий экран или дальше</item>
+    </string-array>
+    <string-array name="hide_folders">
+        <item>Скучное</item>
+        <item>Налоги</item>
+        <item>Утилиты</item>
+        <item>Потом</item>
+        <item>Не сейчас</item>
+        <item>Дела</item>
+    </string-array>
+    <string-array name="hide_positions">
+        <item>последней иконкой</item>
+        <item>на второй странице папки</item>
+        <item>рядом с самыми скучными приложениями</item>
+        <item>подальше от большого пальца</item>
+    </string-array>
+</resources>

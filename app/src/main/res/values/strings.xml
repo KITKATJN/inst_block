@@ -1,15 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Blockerator</string>
+    <string name="app_name" translatable="false">Blockerator</string>
+    <string name="settings_language_body" translatable="false">English · Deutsch · Русский · 中文</string>
 
     <!-- Notification -->
     <string name="notif_channel">Protection status</string>
-    <string name="notif_channel_desc">A quiet, always-on notice that Blockerator is guarding Instagram. Android requires it so the guard keeps running.</string>
-    <string name="notif_title">Guarding Instagram</string>
-    <plurals name="notif_text">
-        <item quantity="one">%1$d min in Instagram today</item>
-        <item quantity="other">%1$d min in Instagram today</item>
-    </plurals>
+    <string name="notif_channel_desc">A quiet, always-on notice that Blockerator is guarding your apps. Android requires it so the guard keeps running.</string>
+    <string name="notif_title_one">Guarding %1$s</string>
 
     <!-- Common -->
     <string name="next">Continue</string>
@@ -20,8 +17,8 @@
     <string name="off">Off</string>
 
     <!-- Setup: welcome -->
-    <string name="welcome_title">Take back your time from endless Reels</string>
-    <string name="welcome_body">Blockerator doesn\'t ban Instagram. It adds just enough friction that scrolling stops being automatic.</string>
+    <string name="welcome_title">Take back your time from endless scrolling</string>
+    <string name="welcome_body">Blockerator doesn\'t ban your apps. It adds just enough friction that scrolling stops being automatic.</string>
     <string name="welcome_f1_title">Free minutes, then a challenge</string>
     <string name="welcome_f1_body">After your free time, keep scrolling only by solving a math problem. Each one is harder.</string>
     <string name="welcome_f2_title">A breath before you open it</string>
@@ -31,6 +28,17 @@
     <string name="welcome_cta">Get started</string>
     <string name="welcome_private">No account · no internet · nothing leaves your phone</string>
 
+    <!-- Apps -->
+    <string name="apps_title">Which apps pull you in?</string>
+    <string name="apps_title_short">Blocked apps</string>
+    <string name="apps_body">Time in all of them adds up to one daily budget, so hopping from feed to feed doesn\'t help.</string>
+    <string name="apps_search">Search apps</string>
+    <string name="apps_selected">Blocking</string>
+    <string name="apps_suggested">Often distracting</string>
+    <string name="apps_all">All apps</string>
+    <string name="apps_none">Pick at least one app</string>
+    <string name="apps_edit">Edit</string>
+
     <!-- Setup: limits -->
     <string name="limits_title">Set your limits</string>
     <string name="limits_body">You can change these any time in Settings.</string>
@@ -39,15 +47,18 @@
     <string name="limits_goal">Daily goal (for your streak)</string>
     <string name="ladder_title">How it escalates</string>
     <string name="ladder_free">Scroll freely</string>
+    <string name="ladder_free_range">0–%1$d min</string>
+    <string name="ladder_level_short">L%1$d</string>
     <string name="ladder_times">%1$s  (×%2$d in a row)</string>
 
     <!-- Setup: permissions -->
     <string name="perm_title">Two switches to turn on</string>
-    <string name="perm_body">Tap each button. Android opens the right page — flip the switch next to Blockerator, and you\'ll come straight back here.</string>
+    <string name="perm_body">Tap each button. Android opens the right page. Flip the switch next to Blockerator, and you\'ll come straight back here.</string>
+    <string name="perm_step">STEP %1$d</string>
     <string name="perm_overlay_title">Display over other apps</string>
-    <string name="perm_overlay_body">So the pause and the math challenge can appear on top of Instagram.</string>
+    <string name="perm_overlay_body">So the pause and the math challenge can appear on top of the apps you block.</string>
     <string name="perm_usage_title">Usage access</string>
-    <string name="perm_usage_body">So Blockerator can tell when Instagram is open and count the minutes. It sees only app names — never what\'s on screen.</string>
+    <string name="perm_usage_body">So Blockerator can tell when a blocked app is open and count the minutes. It sees only app names, never what\'s on screen.</string>
     <string name="perm_allow">Allow</string>
     <string name="perm_granted">Turned on</string>
     <string name="perm_cta">Turn on protection</string>
@@ -59,13 +70,13 @@
     <string name="restricted_step3">Tap ⋮ in the top-right corner → Allow restricted settings, and confirm.</string>
     <string name="restricted_step4">Come back and tap Allow again.</string>
     <string name="restricted_open">Open App info</string>
-    <string name="restricted_no_menu">No ⋮ menu? Try Allow once more first — Android only shows the menu after it has blocked the switch once.</string>
+    <string name="restricted_no_menu">No ⋮ menu? Try Allow once more first. Android only shows the menu after it has blocked the switch once.</string>
 
     <!-- Setup: invisible -->
     <string name="invisible_title">Now, make it invisible</string>
-    <string name="invisible_body">You open Instagram because you see it. Move its icon somewhere dull and out of reach — Android doesn\'t let apps move icons, so this one is on you. It\'s part of what makes it work.</string>
+    <string name="invisible_body">You open these apps because you see them. Move their icons somewhere dull and out of reach. Android doesn\'t let apps move icons, so this one is on you, and doing it yourself is part of what makes it work.</string>
     <string name="invisible_spot_label">Your hiding spot</string>
-    <string name="invisible_finish">I moved it — finish</string>
+    <string name="invisible_finish">I moved them, finish</string>
     <string name="invisible_later">I\'ll do it later</string>
 
     <!-- Home -->
@@ -73,12 +84,12 @@
     <string name="status_off">Protection off</string>
     <string name="status_paused">Paused</string>
     <string name="fix_title">Protection is off</string>
-    <string name="fix_body">A permission was turned off. Blockerator can\'t see or stop Instagram until it\'s back on.</string>
+    <string name="fix_body">A permission was turned off. Blockerator can\'t see or pause your apps until it\'s back on.</string>
     <string name="fix_cta">Fix it</string>
     <string name="paused_title">Blocking is paused</string>
-    <string name="paused_body">Instagram isn\'t being timed right now.</string>
+    <string name="paused_body">Your apps aren\'t being timed right now.</string>
     <string name="paused_cta">Resume</string>
-    <string name="today_label">Today in Instagram</string>
+    <string name="today_label">Scrolling today</string>
     <string name="today_of_goal">of %1$d min</string>
     <string name="today_ok">Within your goal</string>
     <string name="today_close">Almost at your goal</string>
@@ -86,24 +97,105 @@
     <string name="today_next_label">Next challenge</string>
     <string name="today_next_at">at %1$d min</string>
     <string name="today_level">Level %1$d · %2$s</string>
+    <string name="streak_sub">Days in a row under %1$d min</string>
+    <string name="streak_never_miss_twice">Missed yesterday? Fine. Just never miss twice.</string>
+    <string name="week_title">Last 7 days</string>
+    <string name="hide_empty">Get a random new place to hide your apps on your phone.</string>
+    <string name="hide_stale">A week in the same spot, so your thumb knows the way now. Move them again.</string>
+    <string name="hide_shuffle">New spot</string>
+    <string name="guide_card_title">Break the habit</string>
+    <string name="guide_card_body">The 4 laws of Atomic Habits, reversed, plus a checklist.</string>
+    <string name="spot_format">%1$s, in a folder called “%2$s”, %3$s.</string>
+
+    <!-- Settings -->
+    <string name="settings_protection">Blocking</string>
+    <string name="settings_protection_body">Turn off to pause all timing and challenges.</string>
+    <string name="settings_limits">Limits</string>
+    <string name="settings_free">Free scrolling per day</string>
+    <string name="settings_step">Harder challenge every</string>
+    <string name="settings_goal">Daily goal</string>
+    <string name="settings_friction">Friction</string>
+    <string name="settings_pause">Breathing pause when opening</string>
+    <string name="settings_strict">Strict mode</string>
+    <string name="settings_strict_body">Settings and the app list open only after a hard challenge, so you can\'t lift the limit in a weak moment.</string>
+    <string name="settings_replacement">Instead of scrolling, I will…</string>
+    <string name="settings_replacement_hint">read one page · 10 push-ups · text a friend</string>
+    <string name="settings_app">App</string>
+    <string name="settings_permissions">Permissions</string>
+    <string name="settings_permissions_ok">All set</string>
+    <string name="settings_permissions_missing">Something is off. Tap to fix</string>
+    <string name="settings_language">Language</string>
+
+    <!-- Challenge -->
+    <string name="challenge_title_gate">%1$d min of scrolling today</string>
+    <string name="challenge_title_settings">Strict mode is on</string>
+    <string name="challenge_subtitle_gate">Solve it to keep going. The next one will be harder.</string>
+    <string name="challenge_subtitle_settings">Solve it to change your settings.</string>
+    <string name="challenge_level">Level %1$d</string>
+    <string name="challenge_correct_more">Correct! One more…</string>
+    <string name="challenge_wrong">Not quite. New problem.</string>
+    <string name="challenge_leave">I\'m done for now</string>
+    <string name="challenge_cancel">Cancel</string>
+
+    <!-- Pause -->
+    <string name="pause_breathe_in">Breathe in</string>
+    <string name="pause_breathe_out">Breathe out</string>
+    <string name="pause_question">Do you really want to scroll right now?</string>
+    <string name="pause_usage">%1$d min of scrolling today</string>
+    <string name="pause_instead">Instead: %1$s</string>
+    <string name="pause_not_now">Not now</string>
+    <string name="pause_wait">Open %1$s · %2$d</string>
+    <string name="pause_continue">Open %1$s anyway</string>
+
+    <!-- Guide -->
+    <string name="guide_title">Break the scrolling habit</string>
+    <string name="guide_intro">Every habit runs on a loop: cue → craving → response → reward. To break one, flip the four laws of behavior change.</string>
+    <string name="guide_law">LAW %1$d</string>
+    <string name="guide_1_title">Make it invisible</string>
+    <string name="guide_1_body">You open these apps because you see them. Take them off your home screen and dock, bury them in a dull folder, and move them every week. Turn off their notifications so they can\'t call you back.</string>
+    <string name="guide_2_title">Make it unattractive</string>
+    <string name="guide_2_body">Feeds are designed to never end. The breathing pause shows what you\'ve already spent today. A grayscale screen makes them far less tempting.</string>
+    <string name="guide_3_title">Make it difficult</string>
+    <string name="guide_3_body">After your free minutes, every extra stretch costs a math problem, and they keep getting harder. Strict mode locks in your decision while you\'re calm.</string>
+    <string name="guide_4_title">Make it unsatisfying</string>
+    <string name="guide_4_body">Keep your streak alive and don\'t break the chain. If you slip, never miss twice. Pick a replacement habit and the pause screen will suggest it.</string>
+    <string name="guide_checklist">Your checklist</string>
+    <string name="guide_silence">Silence your blocked apps</string>
+    <string name="guide_notifications_short">Notifications</string>
+    <string name="check_off_home">These apps are off my home screen and dock</string>
+    <string name="check_folder">They\'re in a boring folder, and I move them weekly</string>
+    <string name="check_notifications">Their notifications are off</string>
+    <string name="check_logout">I log out after each session</string>
+    <string name="check_grayscale">Grayscale / bedtime mode in the evening</string>
+    <string name="check_charger">My phone charges outside the bedroom</string>
+
+    <!-- Plurals -->
+    <plurals name="notif_title_many">
+        <item quantity="one">Guarding %1$d app</item>
+        <item quantity="other">Guarding %1$d apps</item>
+    </plurals>
+    <plurals name="notif_text">
+        <item quantity="one">%1$d min of scrolling today</item>
+        <item quantity="other">%1$d min of scrolling today</item>
+    </plurals>
+    <plurals name="apps_blocking">
+        <item quantity="one">Blocking %1$d app</item>
+        <item quantity="other">Blocking %1$d apps</item>
+    </plurals>
+    <plurals name="apps_done">
+        <item quantity="one">Done · %1$d app</item>
+        <item quantity="other">Done · %1$d apps</item>
+    </plurals>
     <plurals name="streak_days">
         <item quantity="one">%1$d day streak</item>
         <item quantity="other">%1$d day streak</item>
     </plurals>
-    <string name="streak_sub">Days in a row under %1$d min</string>
-    <string name="streak_never_miss_twice">Missed yesterday? Fine. Just never miss twice.</string>
-    <string name="week_title">Last 7 days</string>
-    <string name="hide_empty">Get a random new place to hide Instagram on your phone.</string>
-    <string name="hide_stale">A week in the same spot — your thumb knows the way now. Move it again.</string>
-    <string name="hide_shuffle">New spot</string>
-    <string name="guide_card_title">Break the habit</string>
-    <string name="guide_card_body">The 4 laws of Atomic Habits, reversed — plus a checklist.</string>
-    <string name="spot_format">%1$s, in a folder called “%2$s”, %3$s.</string>
 
+    <!-- Hiding spot parts -->
     <string-array name="hide_pages">
         <item>Last home screen page</item>
         <item>Second-to-last home screen page</item>
-        <item>App drawer only (remove it from every home screen)</item>
+        <item>App drawer only (remove them from every home screen)</item>
         <item>Home screen page 3 or later</item>
     </string-array>
     <string-array name="hide_folders">
@@ -120,63 +212,4 @@
         <item>next to your dullest apps</item>
         <item>far from your thumb</item>
     </string-array>
-
-    <!-- Settings -->
-    <string name="settings_protection">Block Instagram</string>
-    <string name="settings_protection_body">Turn off to pause all timing and challenges.</string>
-    <string name="settings_limits">Limits</string>
-    <string name="settings_free">Free scrolling per day</string>
-    <string name="settings_step">Harder challenge every</string>
-    <string name="settings_goal">Daily goal</string>
-    <string name="settings_friction">Friction</string>
-    <string name="settings_pause">Breathing pause when opening</string>
-    <string name="settings_strict">Strict mode</string>
-    <string name="settings_strict_body">Settings open only after a hard challenge — so you can\'t lift the limit in a weak moment.</string>
-    <string name="settings_replacement">Instead of scrolling, I will…</string>
-    <string name="settings_replacement_hint">read one page · 10 push-ups · text a friend</string>
-    <string name="settings_permissions">Permissions</string>
-    <string name="settings_permissions_ok">All set</string>
-    <string name="settings_permissions_missing">Something is off — tap to fix</string>
-
-    <!-- Challenge -->
-    <string name="challenge_title_gate">%1$d minutes of scrolling today</string>
-    <string name="challenge_title_settings">Strict mode is on</string>
-    <string name="challenge_subtitle_gate">Solve it to keep going. The next one will be harder.</string>
-    <string name="challenge_subtitle_settings">Solve it to change your settings.</string>
-    <string name="challenge_level">Level %1$d</string>
-    <string name="challenge_correct_more">Correct! One more…</string>
-    <string name="challenge_wrong">Not quite — new problem.</string>
-    <string name="challenge_leave">I\'m done for now</string>
-    <string name="challenge_cancel">Cancel</string>
-
-    <!-- Pause -->
-    <string name="pause_breathe_in">Breathe in</string>
-    <string name="pause_breathe_out">Breathe out</string>
-    <string name="pause_question">Do you really want to scroll right now?</string>
-    <string name="pause_usage">%1$d min in Instagram today</string>
-    <string name="pause_instead">Instead: %1$s</string>
-    <string name="pause_not_now">Not now</string>
-    <string name="pause_wait">Open Instagram · %1$d</string>
-    <string name="pause_continue">Open Instagram anyway</string>
-
-    <!-- Guide -->
-    <string name="guide_title">Break the scrolling habit</string>
-    <string name="guide_intro">Every habit runs on a loop: cue → craving → response → reward. To break one, flip the four laws of behavior change.</string>
-    <string name="guide_1_title">Make it invisible</string>
-    <string name="guide_1_body">You open Instagram because you see it. Take it off your home screen and dock, bury it in a dull folder, and move it every week. Turn off its notifications so it can\'t call you back.</string>
-    <string name="guide_2_title">Make it unattractive</string>
-    <string name="guide_2_body">Reels are designed to never end. The breathing pause shows what you\'ve already spent today. A grayscale screen makes the feed far less tempting.</string>
-    <string name="guide_3_title">Make it difficult</string>
-    <string name="guide_3_body">After your free minutes, every extra stretch costs a math problem — and they keep getting harder. Strict mode locks in your decision while you\'re calm.</string>
-    <string name="guide_4_title">Make it unsatisfying</string>
-    <string name="guide_4_body">Keep your streak alive and don\'t break the chain. If you slip, never miss twice. Pick a replacement habit — the pause screen will suggest it.</string>
-    <string name="guide_checklist">Your checklist</string>
-    <string name="check_off_home">Instagram is off my home screen and dock</string>
-    <string name="check_folder">It\'s in a boring folder, and I move it weekly</string>
-    <string name="check_notifications">Instagram notifications are off</string>
-    <string name="check_logout">I log out after each session</string>
-    <string name="check_grayscale">Grayscale / bedtime mode in the evening</string>
-    <string name="check_charger">My phone charges outside the bedroom</string>
-    <string name="guide_notifications">Turn off Instagram notifications</string>
-    <string name="guide_app_info">Instagram app info</string>
 </resources>

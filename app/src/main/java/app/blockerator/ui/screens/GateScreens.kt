@@ -218,6 +218,7 @@ private fun Key(label: String, modifier: Modifier, bg: Color, fg: Color, onClick
 // ---------- Pause ----------
 
 data class PauseUi(
+    val appLabel: String,
     val usedMinutes: Int,
     val replacement: String,
     val secondsLeft: Int,
@@ -303,8 +304,8 @@ fun PauseScreen(ui: PauseUi, inhale: Boolean, onNotNow: () -> Unit, onContinue: 
                 modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
             ) {
                 Text(
-                    if (done) stringResource(R.string.pause_continue)
-                    else stringResource(R.string.pause_wait, ui.secondsLeft),
+                    if (done) stringResource(R.string.pause_continue, ui.appLabel)
+                    else stringResource(R.string.pause_wait, ui.appLabel, ui.secondsLeft),
                     color = if (done) Brand.onDarkMuted else Brand.onDarkFaint.copy(alpha = 0.5f),
                     style = MaterialTheme.typography.titleSmall,
                 )

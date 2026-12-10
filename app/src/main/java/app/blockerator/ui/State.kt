@@ -5,10 +5,11 @@ import app.blockerator.R
 import app.blockerator.core.ChallengeGenerator
 import app.blockerator.core.Rules
 import app.blockerator.data.Prefs
+import app.blockerator.guard.AppInfo
+import app.blockerator.guard.InstalledApps
 import app.blockerator.guard.Permissions
 import java.time.LocalDate
 import java.time.format.TextStyle
-import java.util.Locale
 import kotlin.random.Random
 
 enum class Protection { ON, PAUSED, BROKEN }
@@ -25,6 +26,7 @@ data class HomeState(
     val week: List<DayBar>,
     val hidingSpot: String,
     val spotStale: Boolean,
+    val apps: List<AppInfo>,
 )
 
 data class PermissionState(
@@ -56,10 +58,12 @@ object UiState {
         val firstDay = prefs.firstDay
         val yesterday = today.minusDays(1)
         val solved = prefs.solvedLevel
+        // The app's own language (may differ from the phone's on Android 13+).
+        val locale = context.resources.configuration.locales[0]
         val week = (6 downTo 0).map { daysAgo ->
             val day = today.minusDays(daysAgo.toLong())
             DayBar(
-                label = day.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()),
+                label = day.dayOfWeek.getDisplayName(TextStyle.SHORT, locale),
                 minutes = if (daysAgo == 0) usedMin else history[day] ?: 0,
                 isToday = daysAgo == 0,
                 counted = !day.isBefore(firstDay),
@@ -83,8 +87,14 @@ object UiState {
             hidingSpot = prefs.hidingSpot,
             spotStale = prefs.hidingSpot.isNotEmpty() &&
                 System.currentTimeMillis() - prefs.hidingSpotSetAt > 7L * 24 * 60 * 60 * 1000,
+            apps = blockedApps(context),
         )
     }
+
+    fun blockedApps(context: Context): List<AppInfo> =
+        Prefs.get(context).targetPackages
+            .map { AppInfo(it, InstalledApps.label(context, it)) }
+            .sortedBy { it.label.lowercase() }
 
     fun permissions(context: Context): PermissionState {
         val prefs = Prefs.get(context)

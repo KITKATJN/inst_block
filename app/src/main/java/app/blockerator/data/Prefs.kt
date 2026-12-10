@@ -59,6 +59,14 @@ class Prefs private constructor(private val sp: SharedPreferences) {
         get() = sp.getString(K_REPLACEMENT, "") ?: ""
         set(v) = sp.edit { putString(K_REPLACEMENT, v) }
 
+    /**
+     * Apps that are timed and gated. Time in all of them adds up to one daily budget,
+     * so hopping from one feed to another doesn't reset anything.
+     */
+    var targetPackages: Set<String>
+        get() = sp.getStringSet(K_TARGETS, null) ?: DEFAULT_TARGETS
+        set(v) = sp.edit { putStringSet(K_TARGETS, v.toSet()) }
+
     // ---------- Today's usage ----------
 
     val usedTodayMs: Long
@@ -132,14 +140,38 @@ class Prefs private constructor(private val sp: SharedPreferences) {
     companion object {
         const val INSTAGRAM = "com.instagram.android"
 
-        /** Apps that are timed and gated. */
-        val TARGET_PACKAGES = setOf(INSTAGRAM)
+        val DEFAULT_TARGETS = setOf(INSTAGRAM)
+
+        /** Feeds that are hard to put down; shown first in the app picker when installed. */
+        val SUGGESTED = setOf(
+            INSTAGRAM,
+            "com.instagram.barcelona", // Threads
+            "com.zhiliaoapp.musically", // TikTok
+            "com.ss.android.ugc.trill", // TikTok (Asia)
+            "com.ss.android.ugc.aweme", // Douyin
+            "com.google.android.youtube",
+            "com.facebook.katana",
+            "com.snapchat.android",
+            "com.twitter.android",
+            "com.reddit.frontpage",
+            "com.pinterest",
+            "com.vkontakte.android",
+            "video.like", // Likee
+            "com.xingin.xhs", // Xiaohongshu / RED
+            "com.smile.gifmaker", // Kuaishou
+            "tv.danmaku.bili", // Bilibili
+            "com.sina.weibo",
+            "tv.twitch.android.app",
+            "com.tumblr",
+            "com.ninegag.android.app",
+        )
 
         private const val K_ENABLED = "enabled"
         private const val K_FREE = "free_minutes"
         private const val K_STEP = "step_minutes"
         private const val K_PAUSE = "pause_seconds"
         private const val K_GOAL = "daily_goal_minutes"
+        private const val K_TARGETS = "target_packages"
         private const val K_SETUP_DONE = "setup_done"
         private const val K_TRIED_OVERLAY = "tried_overlay"
         private const val K_TRIED_USAGE = "tried_usage"

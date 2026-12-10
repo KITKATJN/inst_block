@@ -28,8 +28,8 @@ import app.blockerator.ui.PauseActivity
 
 /**
  * Runs while protection is on. Once a second (only while the screen is on) it checks which app
- * is in front. While Instagram is open it counts the time and, when needed, puts the breathing
- * pause or a math challenge on top of it.
+ * is in front. While a blocked app is open it counts the time and, when needed, puts the
+ * breathing pause or a math challenge on top of it.
  */
 class GuardService : Service() {
 
@@ -41,6 +41,7 @@ class GuardService : Service() {
 
     private var ticking = false
     private var inTarget = false
+    private var currentTarget: String? = null
     private var enteredAt = 0L
     private var pauseRequired = false
     private var lastTick = 0L
@@ -122,15 +123,18 @@ class GuardService : Service() {
         }
         val unlocked = power.isInteractive && !keyguard.isKeyguardLocked
         val pkg = if (unlocked) detector.poll(now) else null
-        val isTarget = pkg != null && pkg in Prefs.TARGET_PACKAGES
+        val isTarget = pkg != null && pkg in prefs.targetPackages
 
         if (isTarget && !inTarget) {
             inTarget = true
+            currentTarget = pkg
             enteredAt = now
             lastTick = now
             // A fresh visit (not a quick hop to the share sheet) gets the breathing pause.
             pauseRequired = prefs.pauseSeconds > 0 && now - prefs.lastTargetSeenAt > REENTRY_GRACE_MS
-        } else if (!isTarget) {
+        } else if (isTarget) {
+            currentTarget = pkg // hopped straight from one blocked app to another
+        } else {
             inTarget = false
         }
 
@@ -161,7 +165,7 @@ class GuardService : Service() {
     private fun launchGate(activity: Class<*>, now: Long) {
         if (now - lastGateLaunch < GATE_RELAUNCH_MS) return
         lastGateLaunch = now
-        val intent = Intent(this, activity).addFlags(
+        val intent = Intent(this, activity).putExtra(EXTRA_APP, currentTarget).addFlags(
             Intent.FLAG_ACTIVITY_NEW_TASK or
                 Intent.FLAG_ACTIVITY_CLEAR_TOP or
                 Intent.FLAG_ACTIVITY_SINGLE_TOP
@@ -189,9 +193,15 @@ class GuardService : Service() {
             this, 0, Intent(this, MainActivity::class.java),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
+        val targets = prefs.targetPackages
+        val title = if (targets.size == 1) {
+            getString(R.string.notif_title_one, InstalledApps.label(this, targets.first()))
+        } else {
+            resources.getQuantityString(R.plurals.notif_title_many, targets.size, targets.size)
+        }
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(getString(R.string.notif_title))
+            .setContentTitle(title)
             .setContentText(resources.getQuantityString(R.plurals.notif_text, minutes, minutes))
             .setContentIntent(open)
             .setOngoing(true)
@@ -209,12 +219,15 @@ class GuardService : Service() {
         }
     }
 
-    private companion object {
-        const val CHANNEL_ID = "guard"
-        const val NOTIFICATION_ID = 1
-        const val TICK_MS = 1_000L
-        const val MAX_TICK_GAP_MS = 2_000L
-        const val GATE_RELAUNCH_MS = 1_500L
-        const val REENTRY_GRACE_MS = 30_000L
+    companion object {
+        /** Package of the blocked app the gate is shown over. */
+        const val EXTRA_APP = "app"
+
+        private const val CHANNEL_ID = "guard"
+        private const val NOTIFICATION_ID = 1
+        private const val TICK_MS = 1_000L
+        private const val MAX_TICK_GAP_MS = 2_000L
+        private const val GATE_RELAUNCH_MS = 1_500L
+        private const val REENTRY_GRACE_MS = 30_000L
     }
 }

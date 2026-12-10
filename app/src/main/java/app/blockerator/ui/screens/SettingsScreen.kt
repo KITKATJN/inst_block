@@ -29,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.blockerator.R
@@ -46,6 +47,10 @@ fun SettingsScreen(
     onChange: (SettingsValues) -> Unit,
     permissionsOk: Boolean,
     onPermissions: () -> Unit,
+    appsCount: Int,
+    onApps: () -> Unit,
+    showLanguage: Boolean,
+    onLanguage: () -> Unit,
     onBack: () -> Unit,
 ) {
     Column(
@@ -68,6 +73,9 @@ fun SettingsScreen(
                     values.enabled,
                 ) { onChange(values.copy(enabled = it)) }
             }
+            Spacer(Modifier.height(12.dp))
+            NavRow("📱", Brand.Violet, stringResource(R.string.apps_title_short),
+                pluralStringResource(R.plurals.apps_blocking, appsCount, appsCount), onApps)
 
             SectionLabel(stringResource(R.string.settings_limits), Modifier.padding(top = 12.dp))
             AppCard {
@@ -111,20 +119,35 @@ fun SettingsScreen(
                 )
             }
 
-            SectionLabel(stringResource(R.string.settings_permissions), Modifier.padding(top = 12.dp))
-            AppCard(onClick = onPermissions) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    EmojiBadge(if (permissionsOk) "✅" else "⚠️", if (permissionsOk) Brand.Mint else Brand.Coral)
-                    Spacer(Modifier.width(14.dp))
-                    Text(
-                        stringResource(if (permissionsOk) R.string.settings_permissions_ok else R.string.settings_permissions_missing),
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null)
-                }
+            SectionLabel(stringResource(R.string.settings_app), Modifier.padding(top = 12.dp))
+            NavRow(
+                if (permissionsOk) "✅" else "⚠️",
+                if (permissionsOk) Brand.Mint else Brand.Coral,
+                stringResource(R.string.settings_permissions),
+                stringResource(if (permissionsOk) R.string.settings_permissions_ok else R.string.settings_permissions_missing),
+                onPermissions,
+            )
+            if (showLanguage) {
+                Spacer(Modifier.height(12.dp))
+                NavRow("🌐", Brand.Sky, stringResource(R.string.settings_language),
+                    stringResource(R.string.settings_language_body), onLanguage)
             }
             Spacer(Modifier.height(24.dp))
+        }
+    }
+}
+
+@Composable
+private fun NavRow(emoji: String, tint: androidx.compose.ui.graphics.Color, title: String, body: String, onClick: () -> Unit) {
+    AppCard(onClick = onClick) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            EmojiBadge(emoji, tint)
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null)
         }
     }
 }

@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Notification -->
+    <string name="notif_channel">保护状态</string>
+    <string name="notif_channel_desc">一条安静的常驻通知，表示 Blockerator 正在守护你的应用。Android 需要它来保持守护运行。</string>
+    <string name="notif_title_one">正在守护 %1$s</string>
+
+    <!-- Common -->
+    <string name="next">继续</string>
+    <string name="back">返回</string>
+    <string name="settings">设置</string>
+    <string name="minutes_short">%1$d 分钟</string>
+    <string name="seconds_short">%1$d 秒</string>
+    <string name="off">关闭</string>
+
+    <!-- Setup: welcome -->
+    <string name="welcome_title">从无尽的刷屏中夺回你的时间</string>
+    <string name="welcome_body">Blockerator 不会禁止你的应用。它只增加恰到好处的阻力，让刷屏不再是下意识的动作。</string>
+    <string name="welcome_f1_title">先有免费时间，然后是挑战</string>
+    <string name="welcome_f1_body">免费时间用完后，只有解出一道数学题才能继续刷。每一道都更难。</string>
+    <string name="welcome_f2_title">打开之前先深呼吸</string>
+    <string name="welcome_f2_body">短暂的呼吸停顿，打断拇指伸向图标的条件反射。</string>
+    <string name="welcome_f3_title">基于《掌控习惯》</string>
+    <string name="welcome_f3_body">让它难以看见、缺乏吸引力、难以施行、令人不满。</string>
+    <string name="welcome_cta">开始</string>
+    <string name="welcome_private">无需账号 · 无需联网 · 数据不离开手机</string>
+
+    <!-- Apps -->
+    <string name="apps_title">哪些应用让你停不下来？</string>
+    <string name="apps_title_short">受限应用</string>
+    <string name="apps_body">所有应用的使用时间共用同一个每日额度，在不同应用之间来回切换也没用。</string>
+    <string name="apps_search">搜索应用</string>
+    <string name="apps_selected">已限制</string>
+    <string name="apps_suggested">常见的分心应用</string>
+    <string name="apps_all">所有应用</string>
+    <string name="apps_none">请至少选择一个应用</string>
+    <string name="apps_edit">编辑</string>
+
+    <!-- Setup: limits -->
+    <string name="limits_title">设置你的限制</string>
+    <string name="limits_body">你可以随时在设置中修改。</string>
+    <string name="limits_free">每天免费刷的时间</string>
+    <string name="limits_step">每隔多久挑战升级</string>
+    <string name="limits_goal">每日目标（用于连续记录）</string>
+    <string name="ladder_title">难度如何递增</string>
+    <string name="ladder_free">自由刷</string>
+    <string name="ladder_free_range">0–%1$d 分钟</string>
+    <string name="ladder_level_short">L%1$d</string>
+    <string name="ladder_times">%1$s（连续 ×%2$d）</string>
+
+    <!-- Setup: permissions -->
+    <string name="perm_title">打开两个开关</string>
+    <string name="perm_body">点击每个按钮，Android 会打开对应页面。打开 Blockerator 旁边的开关后，你会自动回到这里。</string>
+    <string name="perm_step">第 %1$d 步</string>
+    <string name="perm_overlay_title">显示在其他应用上层</string>
+    <string name="perm_overlay_body">这样暂停页面和数学挑战才能显示在受限应用上方。</string>
+    <string name="perm_usage_title">使用情况访问权限</string>
+    <string name="perm_usage_body">这样 Blockerator 才能知道受限应用何时打开并计算分钟数。它只能看到应用名称，看不到屏幕内容。</string>
+    <string name="perm_allow">允许</string>
+    <string name="perm_granted">已开启</string>
+    <string name="perm_cta">开启保护</string>
+    <string name="perm_cta_waiting">请先打开两个开关</string>
+    <string name="restricted_title">开关是灰色的，或提示“受限设置”？</string>
+    <string name="restricted_why">对于通过文件而不是 Google Play 安装的应用，Android 会这样处理。解锁只需 20 秒：</string>
+    <string name="restricted_step1">先点一次上面的“允许”。如果 Android 显示“受限设置”，点“确定”。</string>
+    <string name="restricted_step2">点击下方的“打开应用信息”。</string>
+    <string name="restricted_step3">点击右上角的 ⋮ → “允许受限设置”，然后确认。</string>
+    <string name="restricted_step4">回到这里，再点一次“允许”。</string>
+    <string name="restricted_open">打开应用信息</string>
+    <string name="restricted_no_menu">没有 ⋮ 菜单？先再点一次“允许”。Android 只有在拦截过一次开关后才会显示这个菜单。</string>
+
+    <!-- Setup: invisible -->
+    <string name="invisible_title">现在，让它们难以看见</string>
+    <string name="invisible_body">你会打开这些应用，是因为你看见了它们。把它们的图标移到一个无聊又不顺手的地方。Android 不允许应用移动图标，所以需要你亲手完成——这正是它起效的原因之一。</string>
+    <string name="invisible_spot_label">你的藏匿处</string>
+    <string name="invisible_finish">已移动，完成</string>
+    <string name="invisible_later">稍后再做</string>
+
+    <!-- Home -->
+    <string name="status_on">保护已开启</string>
+    <string name="status_off">保护已关闭</string>
+    <string name="status_paused">已暂停</string>
+    <string name="fix_title">保护已关闭</string>
+    <string name="fix_body">有一项权限被关闭了。重新开启之前，Blockerator 无法识别或拦截你的应用。</string>
+    <string name="fix_cta">修复</string>
+    <string name="paused_title">限制已暂停</string>
+    <string name="paused_body">目前不会统计你的应用使用时间。</string>
+    <string name="paused_cta">恢复</string>
+    <string name="today_label">今日刷屏</string>
+    <string name="today_of_goal">共 %1$d 分钟</string>
+    <string name="today_ok">在目标之内</string>
+    <string name="today_close">快到目标了</string>
+    <string name="today_over">已超出目标</string>
+    <string name="today_next_label">下一个挑战</string>
+    <string name="today_next_at">在第 %1$d 分钟</string>
+    <string name="today_level">第 %1$d 级 · %2$s</string>
+    <string name="streak_sub">连续低于 %1$d 分钟的天数</string>
+    <string name="streak_never_miss_twice">昨天没做到？没关系。只要别连续两次。</string>
+    <string name="week_title">最近 7 天</string>
+    <string name="hide_empty">随机获取一个隐藏应用的新位置。</string>
+    <string name="hide_stale">同一个位置已经一周了，你的拇指已经记住路线。再挪一次吧。</string>
+    <string name="hide_shuffle">换个位置</string>
+    <string name="guide_card_title">戒掉习惯</string>
+    <string name="guide_card_body">反向运用《掌控习惯》的 4 条法则，外加一份清单。</string>
+    <string name="spot_format">%1$s → 名为“%2$s”的文件夹 → %3$s。</string>
+
+    <!-- Settings -->
+    <string name="settings_protection">开启限制</string>
+    <string name="settings_protection_body">关闭后将暂停所有计时和挑战。</string>
+    <string name="settings_limits">额度</string>
+    <string name="settings_free">每天免费时间</string>
+    <string name="settings_step">挑战升级间隔</string>
+    <string name="settings_goal">每日目标</string>
+    <string name="settings_friction">阻力</string>
+    <string name="settings_pause">打开时的呼吸停顿</string>
+    <string name="settings_strict">严格模式</string>
+    <string name="settings_strict_body">只有完成一道难题才能打开设置和应用列表，这样你就不会在意志薄弱时取消限制。</string>
+    <string name="settings_replacement">不刷屏的时候，我会……</string>
+    <string name="settings_replacement_hint">读一页书 · 做 10 个俯卧撑 · 给朋友发消息</string>
+    <string name="settings_app">应用</string>
+    <string name="settings_permissions">权限</string>
+    <string name="settings_permissions_ok">一切就绪</string>
+    <string name="settings_permissions_missing">有设置未开启，点击修复</string>
+    <string name="settings_language">语言</string>
+
+    <!-- Challenge -->
+    <string name="challenge_title_gate">今天已刷 %1$d 分钟</string>
+    <string name="challenge_title_settings">严格模式已开启</string>
+    <string name="challenge_subtitle_gate">解出这道题才能继续。下一道会更难。</string>
+    <string name="challenge_subtitle_settings">解出这道题才能修改设置。</string>
+    <string name="challenge_level">第 %1$d 级</string>
+    <string name="challenge_correct_more">正确！再来一道……</string>
+    <string name="challenge_wrong">不对，换一道新题。</string>
+    <string name="challenge_leave">今天就到这里</string>
+    <string name="challenge_cancel">取消</string>
+
+    <!-- Pause -->
+    <string name="pause_breathe_in">吸气</string>
+    <string name="pause_breathe_out">呼气</string>
+    <string name="pause_question">你现在真的想刷吗？</string>
+    <string name="pause_usage">今天已刷 %1$d 分钟</string>
+    <string name="pause_instead">不如：%1$s</string>
+    <string name="pause_not_now">现在不了</string>
+    <string name="pause_wait">打开 %1$s · %2$d</string>
+    <string name="pause_continue">仍然打开 %1$s</string>
+
+    <!-- Guide -->
+    <string name="guide_title">戒掉刷屏习惯</string>
+    <string name="guide_intro">每个习惯都遵循一个循环：提示 → 渴求 → 反应 → 奖励。要戒掉它，就反过来运用行为改变的四大法则。</string>
+    <string name="guide_law">法则 %1$d</string>
+    <string name="guide_1_title">让它难以看见</string>
+    <string name="guide_1_body">你会打开这些应用，是因为你看见了它们。把它们移出主屏幕和底部栏，藏进一个无聊的文件夹，并且每周换个位置。关闭它们的通知，别让它们把你叫回去。</string>
+    <string name="guide_2_title">让它缺乏吸引力</string>
+    <string name="guide_2_body">信息流被设计成永远刷不完。呼吸停顿会显示你今天已经花了多少时间。把屏幕调成灰度，会让它们的诱惑小得多。</string>
+    <string name="guide_3_title">让它难以施行</string>
+    <string name="guide_3_body">免费时间用完后，每多刷一段都要先解一道数学题，而且越来越难。严格模式会在你冷静时锁定你的决定。</string>
+    <string name="guide_4_title">让它令人不满</string>
+    <string name="guide_4_body">保持连续记录，别让链条断掉。如果失手了，千万别连续两次。选一个替代习惯，暂停页面会提醒你去做。</string>
+    <string name="guide_checklist">你的清单</string>
+    <string name="guide_silence">让受限应用安静下来</string>
+    <string name="guide_notifications_short">通知</string>
+    <string name="check_off_home">这些应用已移出主屏幕和底部栏</string>
+    <string name="check_folder">它们在一个无聊的文件夹里，我每周换一次位置</string>
+    <string name="check_notifications">它们的通知已关闭</string>
+    <string name="check_logout">每次用完我都会退出登录</string>
+    <string name="check_grayscale">晚上开启灰度 / 就寝模式</string>
+    <string name="check_charger">我的手机在卧室外充电</string>
+
+    <!-- Plurals -->
+    <plurals name="notif_title_many">
+        <item quantity="other">正在守护 %1$d 个应用</item>
+    </plurals>
+    <plurals name="notif_text">
+        <item quantity="other">今天已刷 %1$d 分钟</item>
+    </plurals>
+    <plurals name="apps_blocking">
+        <item quantity="other">已限制 %1$d 个应用</item>
+    </plurals>
+    <plurals name="apps_done">
+        <item quantity="other">完成 · %1$d 个应用</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="other">连续 %1$d 天</item>
+    </plurals>
+
+    <!-- Hiding spot parts -->
+    <string-array name="hide_pages">
+        <item>主屏幕最后一页</item>
+        <item>主屏幕倒数第二页</item>
+        <item>只放在应用抽屉里（从所有主屏幕移除）</item>
+        <item>主屏幕第 3 页或更后</item>
+    </string-array>
+    <string-array name="hide_folders">
+        <item>无聊的东西</item>
+        <item>报税</item>
+        <item>工具</item>
+        <item>以后再说</item>
+        <item>现在不行</item>
+        <item>杂务</item>
+    </string-array>
+    <string-array name="hide_positions">
+        <item>放在最后一个</item>
+        <item>放在文件夹第二页</item>
+        <item>放在最无聊的应用旁边</item>
+        <item>放在拇指够不着的地方</item>
+    </string-array>
+</resources>

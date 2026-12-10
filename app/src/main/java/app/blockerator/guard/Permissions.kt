@@ -32,7 +32,7 @@ object Permissions {
         }
     }
 
-    /** "Display over other apps": lets Blockerator put the pause / challenge on top of Instagram. */
+    /** "Display over other apps": lets Blockerator put the pause / challenge on top of blocked apps. */
     fun canDrawOverlays(context: Context): Boolean = Settings.canDrawOverlays(context)
 
     fun hasNotifications(context: Context): Boolean =
@@ -77,6 +77,15 @@ object Permissions {
         context,
         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, pkg),
         Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$pkg".toUri()),
+    )
+
+    /** Android 13+: the system page where the user picks this app's language. */
+    fun canPickAppLanguage(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+
+    fun openAppLanguageSettings(context: Context) = openFirst(
+        context,
+        Intent(Settings.ACTION_APP_LOCALE_SETTINGS, "package:${context.packageName}".toUri()),
+        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri()),
     )
 
     private fun openFirst(context: Context, vararg intents: Intent): Boolean {

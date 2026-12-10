@@ -55,6 +55,7 @@ fun HomeScreen(
     onResume: () -> Unit,
     onShuffle: () -> Unit,
     onGuide: () -> Unit,
+    onApps: () -> Unit,
 ) {
     Column(
         Modifier
@@ -82,6 +83,8 @@ fun HomeScreen(
         }
 
         TodayHero(state)
+        Spacer(Modifier.height(12.dp))
+        BlockedAppsRow(state.apps, onApps)
         Spacer(Modifier.height(16.dp))
         StreakCard(state)
         Spacer(Modifier.height(16.dp))

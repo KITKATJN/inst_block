@@ -21,8 +21,14 @@ android {
         applicationId = "app.blockerator"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
+    }
+
+    androidResources {
+        // Only the languages the app is translated into (see res/xml/locales_config.xml).
+        // Without this, AndroidX libraries add ~80 more and screens could come out half-translated.
+        localeFilters += listOf("en", "de", "ru", "zh-rCN")
     }
 
     signingConfigs {

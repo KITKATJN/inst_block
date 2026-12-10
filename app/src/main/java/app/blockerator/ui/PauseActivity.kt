@@ -12,12 +12,14 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.blockerator.data.Prefs
+import app.blockerator.guard.GuardService
+import app.blockerator.guard.InstalledApps
 import app.blockerator.ui.screens.PauseScreen
 import app.blockerator.ui.screens.PauseUi
 import app.blockerator.ui.theme.BlockeratorTheme
 import kotlinx.coroutines.delay
 
-/** "Make it unattractive": a short breathing pause every time Instagram is opened. */
+/** "Make it unattractive": a short breathing pause every time a blocked app is opened. */
 class PauseActivity : ComponentActivity() {
 
     private val prefs by lazy { Prefs.get(this) }
@@ -29,7 +31,9 @@ class PauseActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val total = prefs.pauseSeconds.coerceAtLeast(1)
         secondsLeft = total
+        val app = intent.getStringExtra(GuardService.EXTRA_APP) ?: Prefs.INSTAGRAM
         val ui = PauseUi(
+            appLabel = InstalledApps.label(this, app),
             usedMinutes = (prefs.usedTodayMs / 60_000L).toInt(),
             replacement = prefs.replacementHabit,
             secondsLeft = total,

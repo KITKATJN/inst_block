@@ -9,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.blockerator.R
@@ -23,7 +24,7 @@ import kotlinx.coroutines.delay
 import kotlin.math.max
 
 /**
- * Shown on top of Instagram when the time limit is reached, or before Settings in strict mode.
+ * Shown on top of a blocked app when the time limit is reached, or before Settings in strict mode.
  * Solve the problem(s) to continue; the next challenge will be harder.
  */
 class ChallengeActivity : ComponentActivity() {
@@ -40,7 +41,7 @@ class ChallengeActivity : ComponentActivity() {
     private var input by mutableStateOf("")
     private var feedback by mutableStateOf<String?>(null)
     private var feedbackGood by mutableStateOf(false)
-    private var cooldownUntil by mutableStateOf(0L)
+    private var cooldownUntil by mutableLongStateOf(0L)
     private var cooldownSeconds by mutableIntStateOf(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {

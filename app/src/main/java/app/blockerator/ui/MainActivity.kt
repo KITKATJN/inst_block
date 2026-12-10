@@ -19,11 +19,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.Lifecycle
 import app.blockerator.data.Prefs
 import app.blockerator.guard.Guard
 import app.blockerator.guard.Permissions
+import app.blockerator.guard.AppInfo
+import app.blockerator.guard.InstalledApps
+import app.blockerator.ui.screens.AppsScreen
 import app.blockerator.ui.screens.GuideScreen
 import app.blockerator.ui.screens.HomeScreen
 import app.blockerator.ui.screens.SETUP_INVISIBLE
@@ -33,9 +37,11 @@ import app.blockerator.ui.screens.SettingsScreen
 import app.blockerator.ui.screens.SetupLimits
 import app.blockerator.ui.screens.SetupScreen
 import app.blockerator.ui.theme.BlockeratorTheme
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
-private enum class Screen { SETUP, HOME, SETTINGS, GUIDE }
+private enum class Screen { SETUP, HOME, SETTINGS, GUIDE, APPS }
 
 class MainActivity : ComponentActivity() {
 
@@ -87,21 +93,26 @@ class MainActivity : ComponentActivity() {
         when (screen) {
             Screen.SETUP -> SetupRoot(tick)
             Screen.HOME -> {
+                // Strict mode: Settings and the app list open only after a hard challenge.
+                var unlockTarget by remember { mutableStateOf(Screen.SETTINGS) }
                 val strictUnlock = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-                    if (it.resultCode == RESULT_OK) screen = Screen.SETTINGS
+                    if (it.resultCode == RESULT_OK) screen = unlockTarget
+                }
+                fun openGuarded(target: Screen) {
+                    if (prefs.strictMode) {
+                        unlockTarget = target
+                        strictUnlock.launch(
+                            Intent(this, ChallengeActivity::class.java)
+                                .putExtra(ChallengeActivity.EXTRA_PURPOSE, ChallengeActivity.PURPOSE_SETTINGS)
+                        )
+                    } else {
+                        screen = target
+                    }
                 }
                 HomeScreen(
                     state = remember(tick) { UiState.home(this) },
-                    onSettings = {
-                        if (prefs.strictMode) {
-                            strictUnlock.launch(
-                                Intent(this, ChallengeActivity::class.java)
-                                    .putExtra(ChallengeActivity.EXTRA_PURPOSE, ChallengeActivity.PURPOSE_SETTINGS)
-                            )
-                        } else {
-                            screen = Screen.SETTINGS
-                        }
-                    },
+                    onSettings = { openGuarded(Screen.SETTINGS) },
+                    onApps = { openGuarded(Screen.APPS) },
                     onFix = { setupStep = SETUP_PERMISSIONS; screen = Screen.SETUP },
                     onResume = { prefs.enabled = true; Guard.sync(this); refresh++ },
                     onShuffle = { shuffleSpot() },
@@ -120,6 +131,19 @@ class MainActivity : ComponentActivity() {
                     },
                     permissionsOk = remember(tick) { Permissions.allGranted(this) },
                     onPermissions = { setupStep = SETUP_PERMISSIONS; screen = Screen.SETUP },
+                    appsCount = remember(tick) { prefs.targetPackages.size },
+                    onApps = { screen = Screen.APPS },
+                    showLanguage = Permissions.canPickAppLanguage(),
+                    onLanguage = { Permissions.openAppLanguageSettings(this) },
+                    onBack = { screen = Screen.HOME },
+                )
+            }
+            Screen.APPS -> {
+                BackHandler { if (prefs.targetPackages.isNotEmpty()) screen = Screen.HOME }
+                AppsScreen(
+                    apps = installedApps(),
+                    selected = remember(tick) { prefs.targetPackages },
+                    onToggle = ::toggleApp,
                     onBack = { screen = Screen.HOME },
                 )
             }
@@ -131,8 +155,8 @@ class MainActivity : ComponentActivity() {
                         prefs.checklist = if (on) prefs.checklist + key else prefs.checklist - key
                         refresh++
                     },
-                    onNotifications = { Permissions.openAppNotificationSettings(this, Prefs.INSTAGRAM) },
-                    onAppInfo = { Permissions.openAppInfo(this, Prefs.INSTAGRAM) },
+                    apps = remember(tick) { UiState.blockedApps(this) },
+                    onNotifications = { Permissions.openAppNotificationSettings(this, it) },
                     onBack = { screen = Screen.HOME },
                 )
             }
@@ -145,6 +169,9 @@ class MainActivity : ComponentActivity() {
             if (prefs.setupDone) screen = Screen.HOME else setupStep--
         }
         SetupScreen(
+            apps = installedApps(),
+            selectedApps = remember(tick) { prefs.targetPackages },
+            onToggleApp = ::toggleApp,
             step = setupStep,
             onStep = {
                 // Came here from "Fix it"? Going back returns home instead of replaying setup.
@@ -185,6 +212,23 @@ class MainActivity : ComponentActivity() {
                 refresh++
             },
         )
+    }
+
+    /** Installed apps, loaded once in the background; null until ready. */
+    @Composable
+    private fun installedApps(): List<AppInfo>? {
+        val apps by produceState(appsCache) {
+            if (value == null) value = withContext(Dispatchers.IO) { InstalledApps.load(this@MainActivity) }
+            appsCache = value
+        }
+        return apps
+    }
+
+    private var appsCache: List<AppInfo>? = null
+
+    private fun toggleApp(pkg: String, on: Boolean) {
+        prefs.targetPackages = if (on) prefs.targetPackages + pkg else prefs.targetPackages - pkg
+        refresh++
     }
 
     private fun finishEnable() {

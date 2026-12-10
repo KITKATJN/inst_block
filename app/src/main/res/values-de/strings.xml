@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Notification -->
+    <string name="notif_channel">Schutzstatus</string>
+    <string name="notif_channel_desc">Ein dezenter Hinweis, dass Blockerator deine Apps überwacht. Android verlangt ihn, damit der Schutz weiterläuft.</string>
+    <string name="notif_title_one">Schützt vor %1$s</string>
+
+    <!-- Common -->
+    <string name="next">Weiter</string>
+    <string name="back">Zurück</string>
+    <string name="settings">Einstellungen</string>
+    <string name="minutes_short">%1$d Min.</string>
+    <string name="seconds_short">%1$d s</string>
+    <string name="off">Aus</string>
+
+    <!-- Setup: welcome -->
+    <string name="welcome_title">Hol dir deine Zeit vom endlosen Scrollen zurück</string>
+    <string name="welcome_body">Blockerator verbietet deine Apps nicht. Es baut gerade genug Hürden ein, damit Scrollen nicht mehr automatisch passiert.</string>
+    <string name="welcome_f1_title">Freie Minuten, dann eine Aufgabe</string>
+    <string name="welcome_f1_body">Nach deiner freien Zeit scrollst du nur weiter, wenn du eine Rechenaufgabe löst. Jede ist schwerer.</string>
+    <string name="welcome_f2_title">Ein Atemzug vor dem Öffnen</string>
+    <string name="welcome_f2_body">Eine kurze Atempause unterbricht den Reflex vom Daumen zum Icon.</string>
+    <string name="welcome_f3_title">Basierend auf „Atomic Habits“</string>
+    <string name="welcome_f3_body">Mach es unsichtbar, unattraktiv, schwierig und unbefriedigend.</string>
+    <string name="welcome_cta">Los geht\'s</string>
+    <string name="welcome_private">Kein Konto · kein Internet · nichts verlässt dein Handy</string>
+
+    <!-- Apps -->
+    <string name="apps_title">Welche Apps ziehen dich rein?</string>
+    <string name="apps_title_short">Blockierte Apps</string>
+    <string name="apps_body">Die Zeit in allen zählt zu einem gemeinsamen Tagesbudget, App-Hopping hilft also nicht.</string>
+    <string name="apps_search">Apps suchen</string>
+    <string name="apps_selected">Blockiert</string>
+    <string name="apps_suggested">Oft ablenkend</string>
+    <string name="apps_all">Alle Apps</string>
+    <string name="apps_none">Wähle mindestens eine App</string>
+    <string name="apps_edit">Ändern</string>
+
+    <!-- Setup: limits -->
+    <string name="limits_title">Leg deine Grenzen fest</string>
+    <string name="limits_body">Du kannst das jederzeit in den Einstellungen ändern.</string>
+    <string name="limits_free">Freies Scrollen pro Tag</string>
+    <string name="limits_step">Eine schwerere Aufgabe alle</string>
+    <string name="limits_goal">Tagesziel (für deine Serie)</string>
+    <string name="ladder_title">So wird es schwerer</string>
+    <string name="ladder_free">Frei scrollen</string>
+    <string name="ladder_free_range">0–%1$d Min.</string>
+    <string name="ladder_level_short">S%1$d</string>
+    <string name="ladder_times">%1$s  (×%2$d hintereinander)</string>
+
+    <!-- Setup: permissions -->
+    <string name="perm_title">Zwei Schalter einschalten</string>
+    <string name="perm_body">Tippe auf jeden Button. Android öffnet die richtige Seite. Aktiviere den Schalter neben Blockerator, dann landest du direkt wieder hier.</string>
+    <string name="perm_step">SCHRITT %1$d</string>
+    <string name="perm_overlay_title">Über anderen Apps einblenden</string>
+    <string name="perm_overlay_body">Damit Pause und Rechenaufgabe über den blockierten Apps erscheinen können.</string>
+    <string name="perm_usage_title">Zugriff auf Nutzungsdaten</string>
+    <string name="perm_usage_body">Damit Blockerator erkennt, wann eine blockierte App offen ist, und die Minuten zählt. Es sieht nur App-Namen, nie den Bildschirminhalt.</string>
+    <string name="perm_allow">Erlauben</string>
+    <string name="perm_granted">Aktiviert</string>
+    <string name="perm_cta">Schutz aktivieren</string>
+    <string name="perm_cta_waiting">Erst beide Schalter aktivieren</string>
+    <string name="restricted_title">Schalter ausgegraut oder „Eingeschränkte Einstellung“?</string>
+    <string name="restricted_why">Android macht das bei Apps, die aus einer Datei statt aus Google Play installiert wurden. Entsperren dauert 20 Sekunden:</string>
+    <string name="restricted_step1">Tippe oben einmal auf „Erlauben“. Wenn Android „Eingeschränkte Einstellung“ anzeigt, tippe auf OK.</string>
+    <string name="restricted_step2">Tippe unten auf „App-Info öffnen“.</string>
+    <string name="restricted_step3">Tippe oben rechts auf ⋮ → „Eingeschränkte Einstellungen zulassen“ und bestätige.</string>
+    <string name="restricted_step4">Komm zurück und tippe erneut auf „Erlauben“.</string>
+    <string name="restricted_open">App-Info öffnen</string>
+    <string name="restricted_no_menu">Kein ⋮-Menü? Tippe zuerst noch einmal auf „Erlauben“. Android zeigt das Menü erst, nachdem es den Schalter einmal blockiert hat.</string>
+
+    <!-- Setup: invisible -->
+    <string name="invisible_title">Jetzt: mach es unsichtbar</string>
+    <string name="invisible_body">Du öffnest diese Apps, weil du sie siehst. Verschieb ihre Icons an einen langweiligen, schwer erreichbaren Ort. Android lässt Apps keine Icons verschieben, also musst du das selbst tun. Genau das wirkt.</string>
+    <string name="invisible_spot_label">Dein Versteck</string>
+    <string name="invisible_finish">Erledigt, fertig</string>
+    <string name="invisible_later">Mache ich später</string>
+
+    <!-- Home -->
+    <string name="status_on">Schutz aktiv</string>
+    <string name="status_off">Schutz aus</string>
+    <string name="status_paused">Pausiert</string>
+    <string name="fix_title">Der Schutz ist aus</string>
+    <string name="fix_body">Eine Berechtigung wurde deaktiviert. Blockerator kann deine Apps erst wieder sehen und pausieren, wenn sie aktiv ist.</string>
+    <string name="fix_cta">Beheben</string>
+    <string name="paused_title">Blockieren pausiert</string>
+    <string name="paused_body">Deine Apps werden gerade nicht gemessen.</string>
+    <string name="paused_cta">Fortsetzen</string>
+    <string name="today_label">Heute gescrollt</string>
+    <string name="today_of_goal">von %1$d Min.</string>
+    <string name="today_ok">Im Ziel</string>
+    <string name="today_close">Fast am Ziel</string>
+    <string name="today_over">Über dem Ziel</string>
+    <string name="today_next_label">Nächste Aufgabe</string>
+    <string name="today_next_at">bei %1$d Min.</string>
+    <string name="today_level">Stufe %1$d · %2$s</string>
+    <string name="streak_sub">Tage in Folge unter %1$d Min.</string>
+    <string name="streak_never_miss_twice">Gestern verpasst? Kein Problem. Nur nie zweimal hintereinander.</string>
+    <string name="week_title">Letzte 7 Tage</string>
+    <string name="hide_empty">Hol dir einen zufälligen neuen Ort, um deine Apps zu verstecken.</string>
+    <string name="hide_stale">Eine Woche am selben Ort, dein Daumen kennt den Weg. Verschieb sie wieder.</string>
+    <string name="hide_shuffle">Neuer Ort</string>
+    <string name="guide_card_title">Gewohnheit brechen</string>
+    <string name="guide_card_body">Die 4 Gesetze aus „Atomic Habits“, umgekehrt. Plus Checkliste.</string>
+    <string name="spot_format">%1$s, in einem Ordner namens „%2$s“, %3$s.</string>
+
+    <!-- Settings -->
+    <string name="settings_protection">Blockieren</string>
+    <string name="settings_protection_body">Ausschalten pausiert alle Zeitmessung und Aufgaben.</string>
+    <string name="settings_limits">Grenzen</string>
+    <string name="settings_free">Freies Scrollen pro Tag</string>
+    <string name="settings_step">Schwerere Aufgabe alle</string>
+    <string name="settings_goal">Tagesziel</string>
+    <string name="settings_friction">Hürden</string>
+    <string name="settings_pause">Atempause beim Öffnen</string>
+    <string name="settings_strict">Strenger Modus</string>
+    <string name="settings_strict_body">Einstellungen und App-Liste öffnen sich nur nach einer schweren Aufgabe. So hebst du das Limit nicht in einem schwachen Moment auf.</string>
+    <string name="settings_replacement">Statt zu scrollen, werde ich …</string>
+    <string name="settings_replacement_hint">eine Seite lesen · 10 Liegestütze · einem Freund schreiben</string>
+    <string name="settings_app">App</string>
+    <string name="settings_permissions">Berechtigungen</string>
+    <string name="settings_permissions_ok">Alles bereit</string>
+    <string name="settings_permissions_missing">Etwas fehlt. Tippen zum Beheben</string>
+    <string name="settings_language">Sprache</string>
+
+    <!-- Challenge -->
+    <string name="challenge_title_gate">Heute %1$d Min. gescrollt</string>
+    <string name="challenge_title_settings">Strenger Modus ist aktiv</string>
+    <string name="challenge_subtitle_gate">Löse sie, um weiterzumachen. Die nächste wird schwerer.</string>
+    <string name="challenge_subtitle_settings">Löse sie, um die Einstellungen zu ändern.</string>
+    <string name="challenge_level">Stufe %1$d</string>
+    <string name="challenge_correct_more">Richtig! Noch eine …</string>
+    <string name="challenge_wrong">Nicht ganz. Neue Aufgabe.</string>
+    <string name="challenge_leave">Ich höre jetzt auf</string>
+    <string name="challenge_cancel">Abbrechen</string>
+
+    <!-- Pause -->
+    <string name="pause_breathe_in">Einatmen</string>
+    <string name="pause_breathe_out">Ausatmen</string>
+    <string name="pause_question">Willst du gerade wirklich scrollen?</string>
+    <string name="pause_usage">Heute %1$d Min. gescrollt</string>
+    <string name="pause_instead">Stattdessen: %1$s</string>
+    <string name="pause_not_now">Nicht jetzt</string>
+    <string name="pause_wait">%1$s öffnen · %2$d</string>
+    <string name="pause_continue">%1$s trotzdem öffnen</string>
+
+    <!-- Guide -->
+    <string name="guide_title">Die Scroll-Gewohnheit brechen</string>
+    <string name="guide_intro">Jede Gewohnheit läuft in einer Schleife: Auslöser → Verlangen → Reaktion → Belohnung. Um eine zu brechen, kehre die vier Gesetze der Verhaltensänderung um.</string>
+    <string name="guide_law">GESETZ %1$d</string>
+    <string name="guide_1_title">Mach es unsichtbar</string>
+    <string name="guide_1_body">Du öffnest diese Apps, weil du sie siehst. Nimm sie vom Startbildschirm und aus dem Dock, versteck sie in einem langweiligen Ordner und verschieb sie jede Woche. Schalte ihre Benachrichtigungen aus, damit sie dich nicht zurückholen.</string>
+    <string name="guide_2_title">Mach es unattraktiv</string>
+    <string name="guide_2_body">Feeds sind so gebaut, dass sie nie enden. Die Atempause zeigt, wie viel Zeit du heute schon verbracht hast. Ein Graustufen-Bildschirm macht sie viel weniger verlockend.</string>
+    <string name="guide_3_title">Mach es schwierig</string>
+    <string name="guide_3_body">Nach deinen freien Minuten kostet jede weitere Runde eine Rechenaufgabe, und sie werden immer schwerer. Der strenge Modus hält deine Entscheidung fest, solange du ruhig bist.</string>
+    <string name="guide_4_title">Mach es unbefriedigend</string>
+    <string name="guide_4_body">Halte deine Serie am Leben und unterbrich die Kette nicht. Wenn du patzt, dann nie zweimal hintereinander. Wähle eine Ersatzgewohnheit, der Pausenbildschirm schlägt sie dir vor.</string>
+    <string name="guide_checklist">Deine Checkliste</string>
+    <string name="guide_silence">Blockierte Apps stummschalten</string>
+    <string name="guide_notifications_short">Mitteilungen</string>
+    <string name="check_off_home">Die Apps sind weg von Startbildschirm und Dock</string>
+    <string name="check_folder">Sie liegen in einem langweiligen Ordner, und ich verschiebe sie wöchentlich</string>
+    <string name="check_notifications">Ihre Benachrichtigungen sind aus</string>
+    <string name="check_logout">Ich melde mich nach jeder Sitzung ab</string>
+    <string name="check_grayscale">Abends Graustufen / Schlafenszeitmodus</string>
+    <string name="check_charger">Mein Handy lädt außerhalb des Schlafzimmers</string>
+
+    <!-- Plurals -->
+    <plurals name="notif_title_many">
+        <item quantity="one">Schützt vor %1$d App</item>
+        <item quantity="other">Schützt vor %1$d Apps</item>
+    </plurals>
+    <plurals name="notif_text">
+        <item quantity="one">Heute %1$d Min. gescrollt</item>
+        <item quantity="other">Heute %1$d Min. gescrollt</item>
+    </plurals>
+    <plurals name="apps_blocking">
+        <item quantity="one">%1$d App blockiert</item>
+        <item quantity="other">%1$d Apps blockiert</item>
+    </plurals>
+    <plurals name="apps_done">
+        <item quantity="one">Fertig · %1$d App</item>
+        <item quantity="other">Fertig · %1$d Apps</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d Tag in Folge</item>
+        <item quantity="other">%1$d Tage in Folge</item>
+    </plurals>
+
+    <!-- Hiding spot parts -->
+    <string-array name="hide_pages">
+        <item>Letzte Startbildschirmseite</item>
+        <item>Vorletzte Startbildschirmseite</item>
+        <item>Nur in der App-Übersicht (von allen Startbildschirmen entfernen)</item>
+        <item>Startbildschirmseite 3 oder später</item>
+    </string-array>
+    <string-array name="hide_folders">
+        <item>Langweiliges</item>
+        <item>Steuern</item>
+        <item>Werkzeuge</item>
+        <item>Später</item>
+        <item>Nicht jetzt</item>
+        <item>Verwaltung</item>
+    </string-array>
+    <string-array name="hide_positions">
+        <item>als letztes Icon</item>
+        <item>auf der zweiten Seite des Ordners</item>
+        <item>neben deinen langweiligsten Apps</item>
+        <item>weit weg von deinem Daumen</item>
+    </string-array>
+</resources>

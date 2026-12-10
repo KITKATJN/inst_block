@@ -50,6 +50,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.blockerator.R
+import app.blockerator.guard.AppInfo
 import app.blockerator.ui.AppCard
 import app.blockerator.ui.BigButton
 import app.blockerator.ui.EmojiBadge
@@ -60,10 +61,11 @@ import app.blockerator.ui.UiState
 import app.blockerator.ui.theme.Brand
 
 const val SETUP_WELCOME = 0
-const val SETUP_LIMITS = 1
-const val SETUP_PERMISSIONS = 2
-const val SETUP_INVISIBLE = 3
-private const val SETUP_STEPS = 4
+const val SETUP_APPS = 1
+const val SETUP_LIMITS = 2
+const val SETUP_PERMISSIONS = 3
+const val SETUP_INVISIBLE = 4
+private const val SETUP_STEPS = 5
 
 data class SetupLimits(val free: Int, val step: Int, val goal: Int)
 
@@ -71,6 +73,9 @@ data class SetupLimits(val free: Int, val step: Int, val goal: Int)
 fun SetupScreen(
     step: Int,
     onStep: (Int) -> Unit,
+    apps: List<AppInfo>?,
+    selectedApps: Set<String>,
+    onToggleApp: (String, Boolean) -> Unit,
     limits: SetupLimits,
     onLimits: (SetupLimits) -> Unit,
     permissions: PermissionState,
@@ -112,7 +117,8 @@ fun SetupScreen(
             modifier = Modifier.weight(1f),
         ) { current ->
             when (current) {
-                SETUP_WELCOME -> WelcomeStep(onNext = { onStep(SETUP_LIMITS) })
+                SETUP_WELCOME -> WelcomeStep(onNext = { onStep(SETUP_APPS) })
+                SETUP_APPS -> AppsStep(apps, selectedApps, onToggleApp, onNext = { onStep(SETUP_LIMITS) })
                 SETUP_LIMITS -> LimitsStep(limits, onLimits, onNext = { onStep(SETUP_PERMISSIONS) })
                 SETUP_PERMISSIONS -> PermissionsStep(
                     permissions, onAllowOverlay, onAllowUsage, onOpenAppInfo, onEnableProtection
@@ -211,7 +217,38 @@ private fun Feature(emoji: String, tint: Color, title: Int, body: Int) {
     }
 }
 
-// ---------- 2. Limits ----------
+// ---------- 2. Apps ----------
+
+@Composable
+private fun AppsStep(
+    apps: List<AppInfo>?,
+    selected: Set<String>,
+    onToggle: (String, Boolean) -> Unit,
+    onNext: () -> Unit,
+) {
+    Column(Modifier.fillMaxSize()) {
+        Column(Modifier.padding(horizontal = 24.dp)) {
+            Text(stringResource(R.string.apps_title), style = MaterialTheme.typography.headlineMedium)
+            Spacer(Modifier.height(6.dp))
+            Text(
+                stringResource(R.string.apps_body),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(16.dp))
+        }
+        AppPicker(apps, selected, onToggle, Modifier.weight(1f).padding(horizontal = 4.dp))
+        Box(Modifier.padding(horizontal = 24.dp, vertical = 16.dp)) {
+            BigButton(
+                if (selected.isEmpty()) stringResource(R.string.apps_none) else stringResource(R.string.next),
+                onNext,
+                enabled = selected.isNotEmpty(),
+            )
+        }
+    }
+}
+
+// ---------- 3. Limits ----------
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -264,7 +301,7 @@ fun LadderCard(rows: List<LadderRow>, freeMinutes: Int) {
     AppCard {
         Text(stringResource(R.string.ladder_title), style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(12.dp))
-        LadderLine("0–$freeMinutes min", stringResource(R.string.ladder_free), MaterialTheme.colorScheme.secondary, 0)
+        LadderLine(stringResource(R.string.ladder_free_range, freeMinutes), stringResource(R.string.ladder_free), MaterialTheme.colorScheme.secondary, 0)
         rows.forEach { row ->
             val text = if (row.times > 1) stringResource(R.string.ladder_times, row.example, row.times) else row.example
             LadderLine(stringResource(R.string.minutes_short, row.atMinutes), text, levelColor(row.level), row.level)
@@ -295,7 +332,7 @@ private fun LadderLine(time: String, text: String, color: Color, level: Int) {
         Spacer(Modifier.width(12.dp))
         if (level > 0) {
             Text(
-                "L$level",
+                stringResource(R.string.ladder_level_short, level),
                 style = MaterialTheme.typography.labelMedium,
                 color = color,
                 modifier = Modifier.width(28.dp),
@@ -305,7 +342,7 @@ private fun LadderLine(time: String, text: String, color: Color, level: Int) {
     }
 }
 
-// ---------- 3. Permissions ----------
+// ---------- 4. Permissions ----------
 
 @Composable
 private fun PermissionsStep(
@@ -363,7 +400,7 @@ private fun PermissionCard(
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    "STEP $number",
+                    stringResource(R.string.perm_step, number),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     letterSpacing = 1.sp,
@@ -458,7 +495,7 @@ private fun RestrictedHelp(onOpenAppInfo: () -> Unit) {
     }
 }
 
-// ---------- 4. Make it invisible ----------
+// ---------- 5. Make it invisible ----------
 
 @Composable
 private fun InvisibleStep(spot: String, onShuffle: () -> Unit, onFinish: () -> Unit) {
